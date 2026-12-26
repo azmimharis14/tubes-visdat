@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Steam Release Atlas: Dua dekade rilis game Steam (2006 sampai 2025)</title>
+  <meta name="description" content="Atlas visualisasi data time series interaktif dan beranimasi bergaya Steam Library dari 114.372 game Steam (2006 sampai 2025).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap">
+  </noscript>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#top" class="brand-mark">
+        <svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none">
+          <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.6" opacity="0.9"></circle>
+          <path d="M7.5 15.5l4-3 3 2 3-4.5" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="17.5" cy="10" r="1.8" fill="var(--accent)"></circle>
+        </svg>
+        <span>Steam Release Atlas</span>
+      </a>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Navigasi bagian analisis">
+        <a href="#plate-line">Pola rilis</a>
+        <a href="#plate-area">Akumulasi</a>
+        <a href="#plate-multi">Genre</a>
+        <a href="#plate-seasonal">Musiman</a>
+        <a href="#plate-trend">Analisis tren</a>
+        <a href="#plate-race">Balapan</a>
+        <a href="#dossier">Metodologi</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" type="button" class="btn btn-quiet" aria-pressed="true" aria-label="Ganti ke mode terang">
+          <svg id="theme-icon-sun" class="ui-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="theme-icon-moon" class="ui-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" hidden>
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="theme-toggle-text">Terang</span>
+        </button>
+        <button id="mobile-menu-toggle" type="button" class="btn btn-quiet mobile-menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Buka menu navigasi">
+          <svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="top" class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy enter-1">
+          <h1>Dua dekade rilis game Steam</h1>
+          <p class="hero-sub">
+            114.372 game terpublikasi dari 2006 sampai 2025. Telusuri kebijakan rilis Valve, pergeseran harga dan genre, pola musiman, serta model tren dari dataset nyata FronkonGames.
+          </p>
+          <div class="hero-actions">
+            <button id="hero-play-btn" type="button" class="btn btn-primary">
+              <svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+              <span id="hero-play-label">Putar linimasa</span>
+            </button>
+            <a href="#plate-trend" class="btn btn-secondary">Buka lab tren</a>
+          </div>
+          <p class="hero-source mono">
+            FronkonGames Steam Dataset · 240 bulan · 7.305 hari kontinu
+          </p>
+        </div>
+
+        <div class="hero-showcase enter-2">
+          <div id="hero-horizon" class="horizon-frame" role="img" aria-label="Ringkasan grafik rilis bulanan Steam 2006 sampai 2025">
+            <div class="horizon-placeholder">Memuat kurva rilis 2006 sampai 2025</div>
+          </div>
+          <div id="hero-capsules" class="capsule-shelf" aria-label="Game ikonik lintas era Steam"></div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="stat-strip enter-3" aria-label="Ringkasan statistik utama dari dataset bersih">
+          <div class="stat-cell">
+            <span class="stat-label">Rilis bersih</span>
+            <span id="meta-clean" class="stat-value mono">-</span>
+            <span id="meta-window" class="stat-delta">2006 sampai 2025</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label">Puncak tahunan</span>
+            <span id="meta-peak-year" class="stat-value mono">-</span>
+            <span class="stat-delta">vs 69 rilis pada 2006</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label">Puncak bulanan</span>
+            <span id="meta-peak-month" class="stat-value mono">-</span>
+            <span id="meta-peak-month-sub" class="stat-delta">tanpa entri Playtest</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label">Median berbayar</span>
+            <span id="meta-median-price" class="stat-value mono">-</span>
+            <span id="meta-free-share" class="stat-delta">game gratis di katalog</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div id="global-status" class="state-panel" role="status" aria-live="polite">
+        <h2>Memuat katalog Steam Games Dataset</h2>
+        <p>Membaca agregasi deret waktu bulanan, tahunan, harian, dan daftar game nyata.</p>
+        <div class="loading-bar" aria-hidden="true">
+          <div class="loading-bar-fill"></div>
+        </div>
+      </div>
+
+      <div id="global-error" class="state-panel is-error" role="alert" hidden>
+        <h2>Gagal memuat berkas data</h2>
+        <p id="global-error-msg">Berkas data tidak dapat dijangkau. Pastikan folder data/ berada di sebelah index.html.</p>
+        <button id="retry-load-btn" type="button" class="btn btn-primary">Muat ulang</button>
+      </div>
+    </div>
+
+    <div id="atlas-content" hidden>
+      <!-- 01: Line Plot -->
+      <section id="plate-line" class="plate-section" aria-labelledby="heading-line">
+        <div class="wrap">
+          <div class="plate-head">
+            <div>
+              <span class="plate-index mono">01 · Pola rilis</span>
+              <h2 id="heading-line">Laju rilis game baru per periode</h2>
+            </div>
+            <p class="plate-question">
+              Pergeseran dari kurasi manual (2006 sampai 2012) menuju Greenlight, Steam Direct, dan puncak November 2025
+            </p>
+          </div>
+
+          <div class="atlas-panel">
+            <div class="panel-toolbar">
+              <div class="segmented" role="group" aria-label="Granularitas waktu">
+                <button type="button" class="seg-btn line-gran-btn" data-gran="monthly" aria-pressed="true">Bulanan</button>
+                <button type="button" class="seg-btn line-gran-btn" data-gran="quarterly" aria-pressed="false">Kuartalan</button>
+                <button type="button" class="seg-btn line-gran-btn" data-gran="yearly" aria-pressed="false">Tahunan</button>
+              </div>
+              <div class="toolbar-right">
+                <label class="field-label" for="line-speed">Kecepatan</label>
+                <select id="line-speed" class="field-select">
+                  <option value="0.5">0.5x</option>
+                  <option value="1" selected>1x</option>
+                  <option value="2">2x</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="chart-surface">
+              <div id="chart-line" class="chart-host" role="img" aria-label="Grafik garis jumlah rilis game Steam 2006 sampai 2025"></div>
+            </div>
+
+            <div class="panel-footer-bar">
+              <button id="line-play-btn" type="button" class="btn btn-primary btn-compact" aria-pressed="false">
+                <svg id="line-play-icon" class="ui-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                </svg>
+                <svg id="line-pause-icon" class="ui-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" hidden>
+                  <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                  <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+                </svg>
+                <span id="line-play-label">Putar</span>
+              </button>
+
+              <div class="scrubber-track">
+                <label for="line-scrubber" class="sr-only">Geser posisi waktu pada grafik garis utama</label>
+                <input id="line-scrubber" class="precision-range" type="range" min="1" max="240" value="240" step="1">
+              </div>
+
+              <div id="line-scrubber-readout" class="scrubber-readout mono">-</div>
+            </div>
+
+            <div class="panel-meta-row">
+              <span id="line-live-summary">Arahkan kursor atau sentuh grafik untuk membaca nilai tepat</span>
+              <span class="mono" id="line-source-note">n = 240</span>
+            </div>
+          </div>
+
+          <div class="chapter-strip" aria-label="Tonggak sejarah Steam">
+            <button type="button" class="chapter-btn" data-year="2012">
+              <span class="chapter-pin mono">2012</span>
+              <span class="chapter-title">Steam Greenlight</span>
+              <span class="chapter-desc">Pemungutan suara komunitas menggantikan seleksi manual penuh</span>
+            </button>
+            <button type="button" class="chapter-btn" data-year="2017">
+              <span class="chapter-pin mono">2017</span>
+              <span class="chapter-title">Steam Direct</span>
+              <span class="chapter-desc">Biaya publikasi tetap mempercepat laju rilis tahunan</span>
+            </button>
+            <button type="button" class="chapter-btn" data-year="2020">
+              <span class="chapter-pin mono">2020</span>
+              <span class="chapter-title">Gelombang pandemi</span>
+              <span class="chapter-desc">Lonjakan aktivitas pemain PC diikuti ekspansi studio kecil</span>
+            </button>
+            <button type="button" class="chapter-btn" data-year="2025">
+              <span class="chapter-pin mono">2025</span>
+              <span class="chapter-title">Puncak katalog</span>
+              <span class="chapter-desc">21.713 rilis setahun dan rekor 2.253 game di November</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02: Stacked Area Plot -->
+      <section id="plate-area" class="plate-section" aria-labelledby="heading-area">
+        <div class="wrap">
+          <div class="plate-head">
+            <div>
+              <span class="plate-index mono">02 · Akumulasi &amp; harga</span>
+              <h2 id="heading-area">Struktur harga dan volume katalog</h2>
+            </div>
+            <p class="plate-question">
+              Bandingkan lapisan segmen harga, total akumulasi dua dekade, serta dukungan sistem operasi secara langsung
+            </p>
+          </div>
+
+          <div class="split-70-30">
+            <div class="atlas-panel">
+              <div class="panel-toolbar">
+                <div class="segmented" role="group" aria-label="Mode visualisasi area plot">
+                  <button type="button" class="seg-btn area-mode-btn" data-mode="price" aria-pressed="true">Harga</button>
+                  <button type="button" class="seg-btn area-mode-btn" data-mode="cumulative" aria-pressed="false">Kumulatif</button>
+                  <button type="button" class="seg-btn area-mode-btn" data-mode="platform" aria-pressed="false">Platform OS</button>
+                </div>
+                <div class="toolbar-right">
+                  <label class="field-label" for="area-scale">Skala</label>
+                  <select id="area-scale" class="field-select">
+                    <option value="abs" selected>Volume absolut</option>
+                    <option value="pct">Proporsi 100%</option>
+                  </select>
+                </div>
+              </div>
+              <div class="chart-surface">
+                <div id="chart-area" class="chart-host chart-host-tall" role="img" aria-label="Grafik area akumulasi dan komposisi rilis game Steam"></div>
+              </div>
+              <div class="panel-meta-row">
+                <span id="area-note">2006 sampai 2025</span>
+                <span class="mono">Hover untuk rincian tahun</span>
+              </div>
+            </div>
+
+            <aside class="insight-rail" aria-live="polite">
+              <h3 id="area-rail-title">Pergeseran ke harga terjangkau dan gratis</h3>
+              <p id="area-rail-desc">Memuat interpretasi komposisi harga dari dataset Steam.</p>
+              <div id="area-rail-legend" class="rail-metrics"></div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03: Multiple Time Series -->
+      <section id="plate-multi" class="plate-section" aria-labelledby="heading-multi">
+        <div class="wrap">
+          <div class="plate-head">
+            <div>
+              <span class="plate-index mono">03 · Perbandingan genre</span>
+              <h2 id="heading-multi">Genre pendorong lonjakan rilis</h2>
+            </div>
+            <p class="plate-question">
+              Label ditempatkan langsung di ujung kanan garis (direct labeling) tanpa kotak legenda terpisah
+            </p>
+          </div>
+
+          <div class="atlas-panel">
+            <div class="panel-toolbar">
+              <div class="toolbar-left">
+                <label class="field-label" for="multi-metric">Metrik</label>
+                <select id="multi-metric" class="field-select">
+                  <option value="count" selected>Jumlah rilis tahunan</option>
+                  <option value="pct">Pangsa dari total (%)</option>
+                  <option value="price">Rata-rata harga (USD)</option>
+                  <option value="pos_ratio">Ulasan positif (%)</option>
+                </select>
+              </div>
+              <button id="multi-reset-btn" type="button" class="btn btn-quiet">Reset 5 genre</button>
+            </div>
+
+            <div class="chip-strip">
+              <div id="multi-genre-toggles" class="genre-toggle-row" role="group" aria-label="Pilih genre yang dibandingkan"></div>
+            </div>
+
+            <div class="chart-surface">
+              <div id="chart-multi" class="chart-host chart-host-tall" role="img" aria-label="Perbandingan multi time series genre Steam dengan direct labeling"></div>
+              <div id="multi-empty" class="state-panel state-inline" hidden>
+                <h3>Belum ada genre yang dipilih</h3>
+                <p>Aktifkan minimal satu genre pada daftar di atas agar grafik dapat digambar kembali.</p>
+                <button id="multi-empty-reset" type="button" class="btn btn-primary">Tampilkan 5 genre utama</button>
+              </div>
+            </div>
+
+            <div class="panel-meta-row">
+              <span id="multi-note">Satu game dapat memiliki lebih dari satu tag genre</span>
+              <span class="mono">Hover atau fokus untuk isolasi</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04: Seasonal Plot & Heatmap -->
+      <section id="plate-seasonal" class="plate-section" aria-labelledby="heading-seasonal">
+        <div class="wrap">
+          <div class="plate-head">
+            <div>
+              <span class="plate-index mono">04 · Pola musiman</span>
+              <h2 id="heading-seasonal">Bulan dan hari terpadat merilis game</h2>
+            </div>
+            <p class="plate-question">
+              Klik sel mana pun pada heatmap untuk membuka delapan game nyata terpopuler beserta sampul resminya
+            </p>
+          </div>
+
+          <div class="split-seasonal">
+            <div class="atlas-panel">
+              <div class="panel-toolbar">
+                <div class="toolbar-left">
+                  <button id="heat-sweep-btn" type="button" class="btn btn-secondary btn-compact" aria-pressed="false">Sorot tahun</button>
+                  <label class="sr-only" for="heat-scale-mode">Skala warna heatmap</label>
+                  <select id="heat-scale-mode" class="field-select">
+                    <option value="sqrt" selected>Skala akar kuadrat</option>
+                    <option value="linear">Skala linear</option>
+                  </select>
+                </div>
+                <div class="heat-legend-bar" aria-hidden="true">
+                  <span>Rendah</span>
+                  <div id="heat-gradient-swatch" class="heat-gradient"></div>
+                  <span>Tinggi</span>
+                </div>
+              </div>
+              <div class="chart-surface">
+                <div id="chart-heatmap" class="chart-host chart-host-heat" role="group" aria-label="Heatmap kepadatan rilis Steam per tahun dan bulan, tekan Enter atau klik sel untuk detail game"></div>
+              </div>
+              <div class="panel-meta-row">
+                <span>Klik atau tekan Enter pada sel untuk detail</span>
+                <span class="mono" id="heat-hover-note">20 × 12 sel</span>
+              </div>
+            </div>
+
+            <div class="atlas-panel">
+              <div class="panel-toolbar">
+                <div class="segmented" role="group" aria-label="Tipe profil musiman">
+                  <button type="button" class="seg-btn seasonal-tab-btn" data-view="monthly" aria-pressed="true">Jan sampai Des</button>
+                  <button type="button" class="seg-btn seasonal-tab-btn" data-view="dow" aria-pressed="false">Hari mingguan</button>
+                </div>
+              </div>
+              <div class="chart-surface">
+                <div id="chart-seasonal-profile" class="chart-host chart-host-heat" role="img" aria-label="Grafik profil musiman bulanan atau harian rilis Steam"></div>
+              </div>
+              <div class="panel-meta-row">
+                <span id="seasonal-profile-note">Overlay 2021 sampai 2025: puncak konsisten Oktober dan November</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05: Trend Analysis Lab -->
+      <section id="plate-trend" class="plate-section" aria-labelledby="heading-trend">
+        <div class="wrap">
+          <div class="plate-head">
+            <div>
+              <span class="plate-index mono">05 · Analisis tren</span>
+              <h2 id="heading-trend">Trade-off Moving Average dan fitting model</h2>
+            </div>
+            <p class="plate-question">
+              Geser ukuran window untuk mengamati kehalusan kurva sekaligus pertumbuhan zona data hilang (NaN) di awal seri
+            </p>
+          </div>
+
+          <div class="trend-lab-grid">
+            <div class="atlas-panel">
+              <div class="panel-toolbar">
+                <div class="segmented" role="group" aria-label="Frekuensi data analisis tren">
+                  <button type="button" class="seg-btn trend-freq-btn" data-freq="monthly" aria-pressed="true">Bulanan</button>
+                  <button type="button" class="seg-btn trend-freq-btn" data-freq="daily" aria-pressed="false">Harian (2023-2025)</button>
+                </div>
+                <div class="toolbar-right">
+                  <label class="field-label" for="trend-fit-select">Fitting</label>
+                  <select id="trend-fit-select" class="field-select">
+                    <option value="none">Tanpa fitting</option>
+                    <option value="linear">Linear (Ordo 1)</option>
+                    <option value="poly2">Polinomial Ordo 2</option>
+                    <option value="poly3" selected>Polinomial Ordo 3</option>
+                    <option value="exp">Eksponensial</option>
+                  </select>
+                </div>
+              </div>
+              <div class="chart-surface">
+                <div id="chart-trend" class="chart-host chart-host-tall" role="img" aria-label="Laboratorium analisis tren Moving Average dengan zona NaN dan curve fitting"></div>
+              </div>
+              <div class="panel-meta-row">
+                <span id="trend-note">Abu = aktual · Hijau = MA-1 · Biru = MA-2 · Ochre = Fit</span>
+                <span class="mono">Arsiran kiri = zona NaN</span>
+              </div>
+            </div>
+
+            <aside class="lab-card" aria-label="Kontrol parameter analisis tren">
+              <div class="lab-control">
+                <label for="ma-window-1">
+                  <span>Window pendek (MA-1)</span>
+                  <span id="ma-w1-val" class="mono">3 bln</span>
+                </label>
+                <input id="ma-window-1" class="precision-range" type="range" min="2" max="12" value="3" step="1">
+              </div>
+
+              <div class="lab-control">
+                <label for="ma-window-2">
+                  <span>Window panjang (MA-2)</span>
+                  <span id="ma-w2-val" class="mono">12 bln</span>
+                </label>
+                <input id="ma-window-2" class="precision-range is-accent" type="range" min="6" max="36" value="12" step="1">
+              </div>
+
+              <div class="lab-readout-grid" aria-live="polite">
+                <div class="readout-cell">
+                  <span class="rl">NaN MA-1</span>
+                  <span id="readout-nan1" class="rv mono">-</span>
+                </div>
+                <div class="readout-cell">
+                  <span class="rl">NaN MA-2</span>
+                  <span id="readout-nan2" class="rv mono is-accent">-</span>
+                </div>
+                <div class="readout-cell">
+                  <span class="rl">Volatilitas</span>
+                  <span id="readout-smooth" class="rv mono">-</span>
+                </div>
+                <div class="readout-cell">
+                  <span class="rl">R² fit</span>
+                  <span id="readout-r2" class="rv mono">-</span>
+                </div>
+                <div class="readout-cell">
+                  <span class="rl">RMSE</span>
+                  <span id="readout-rmse" class="rv mono">-</span>
+                </div>
+                <div class="readout-cell">
+                  <span class="rl">MAE</span>
+                  <span id="readout-mae" class="rv mono">-</span>
+                </div>
+              </div>
+
+              <div class="equation-wrap">
+                <span class="rl">Persamaan model aktif</span>
+                <div id="readout-equation" class="equation-box mono">Memuat persamaan</div>
+              </div>
+
+              <p id="trend-tradeoff-note" class="lab-note">
+                Window lebih besar meredam noise jangka pendek namun memotong lebih banyak observasi awal menjadi NaN.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06: Animated Genre Race + Steam Library Table -->
+      <section id="plate-race" class="plate-section plate-last" aria-labelledby="heading-race">
+        <div class="wrap">
+          <div class="plate-head">
+            <div>
+              <span class="plate-index mono">06 · Balapan genre &amp; katalog</span>
+              <h2 id="heading-race">Pergeseran peringkat dan game terpopuler</h2>
+            </div>
+            <p class="plate-question">
+              Putar animasi peringkat genre 2006 sampai 2025, lalu telusuri 180 game Steam dengan ulasan tertinggi
+            </p>
+          </div>
+
+          <div class="race-explorer-grid">
+            <div class="atlas-panel">
+              <div class="panel-toolbar">
+                <div class="toolbar-left">
+                  <button id="race-play-btn" type="button" class="btn btn-primary btn-compact" aria-pressed="false">Putar race</button>
+                  <div class="segmented" role="group" aria-label="Mode peringkat genre">
+                    <button type="button" class="seg-btn race-mode-btn" data-mode="cumulative" aria-pressed="true">Kumulatif</button>
+                    <button type="button" class="seg-btn race-mode-btn" data-mode="annual" aria-pressed="false">Tahunan</button>
+                  </div>
+                </div>
+                <span id="race-year-display" class="race-year mono">2025</span>
+              </div>
+              <div class="chart-surface">
+                <div id="chart-race" class="chart-host chart-host-race" role="img" aria-label="Animasi peringkat genre Steam dari 2006 sampai 2025"></div>
+              </div>
+              <div class="panel-footer-bar">
+                <span class="mono year-cap">2006</span>
+                <div class="scrubber-track">
+                  <label for="race-scrubber" class="sr-only">Pilih tahun pada animasi balapan genre</label>
+                  <input id="race-scrubber" class="precision-range" type="range" min="2006" max="2025" value="2025" step="1">
+                </div>
+                <span class="mono year-cap">2025</span>
+              </div>
+            </div>
+
+            <div class="atlas-panel">
+              <div class="panel-toolbar explorer-toolbar">
+                <div class="search-wrap">
+                  <svg class="ui-icon search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+                  </svg>
+                  <label for="game-search" class="sr-only">Cari judul game Steam</label>
+                  <input id="game-search" class="field-search" type="search" placeholder="Cari judul game">
+                </div>
+                <label for="game-genre-filter" class="sr-only">Filter berdasarkan genre</label>
+                <select id="game-genre-filter" class="field-select">
+                  <option value="">Semua genre</option>
+                  <option value="Action">Action</option>
+                  <option value="Adventure">Adventure</option>
+                  <option value="Casual">Casual</option>
+                  <option value="Indie">Indie</option>
+                  <option value="RPG">RPG</option>
+                  <option value="Simulation">Simulation</option>
+                  <option value="Strategy">Strategy</option>
+                  <option value="Free To Play">Free To Play</option>
+                </select>
+              </div>
+
+              <div id="games-table-wrap" class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Game</th>
+                      <th class="num">Rilis</th>
+                      <th class="num">Harga</th>
+                      <th class="num">Positif</th>
+                      <th class="num">Ulasan</th>
+                    </tr>
+                  </thead>
+                  <tbody id="games-tbody"></tbody>
+                </table>
+              </div>
+
+              <div id="games-empty" class="state-panel state-inline" hidden>
+                <h3>Tidak ada game yang cocok</h3>
+                <p>Ubah kata kunci pencarian atau pilih Semua genre untuk menampilkan kembali 180 game teratas.</p>
+                <button id="games-reset-btn" type="button" class="btn btn-primary">Reset filter</button>
+              </div>
+
+              <div class="panel-meta-row">
+                <span id="games-count-note">10 dari 180 game teratas menurut total ulasan</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="dossier" class="dossier-footer">
+    <div class="wrap">
+      <div class="dossier-grid">
+        <div>
+          <h2>Metodologi dan sumber data</h2>
+          <p class="dossier-note">
+            Data bersumber dari <a href="https://www.kaggle.com/datasets/fronkongames/steam-games-dataset" target="_blank" rel="noopener noreferrer">Steam Games Dataset oleh FronkonGames (Kaggle)</a> dan mirror resmi <a href="https://huggingface.co/datasets/FronkonGames/steam-games-dataset" target="_blank" rel="noopener noreferrer">Hugging Face</a>. Dari <span id="foot-raw" class="mono">...</span> baris mentah, kami menyaring <span id="foot-pt" class="mono">...</span> entri Playtest ($0 dan 0 ulasan), <span id="foot-pre" class="mono">...</span> entri pra-2006, dan <span id="foot-post" class="mono">...</span> entri parsial 2026 menjadi <span id="foot-clean" class="mono">...</span> game terpublikasi pada 2006 sampai 2025.
+          </p>
+          <p class="dossier-note">
+            Harga mencerminkan snapshot Steam Store saat pengambilan data. Sebanyak <span id="foot-outliers" class="mono">...</span> entri dengan harga di atas $100 dibatasi saat menghitung rata-rata dan median harga. Deklarasi penggunaan AI beserta log prompt tersedia pada notebook dan berkas <code>DEKLARASI_AI.md</code>.
+          </p>
+        </div>
+
+        <div>
+          <h2>Anggota kelompok</h2>
+          <ul class="dossier-list">
+            <li><span>Muhammad Haris Azmi</span><span class="mono">103012300044</span></li>
+            <li><span>Adika Ghivan Pratama</span><span class="mono">103012300212</span></li>
+            <li><span>Raihan Muhammad Althaf Husen</span><span class="mono">103012300139</span></li>
+            <li><span>Darrel Saverio</span><span class="mono">103012300426</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="colophon">
+        <span>Steam Release Atlas · CAK4XBB3 Visualisasi Data (UAS)</span>
+        <span>Seluruh angka dihitung dari data publik FronkonGames</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="drill-dialog" class="drill-dialog" aria-labelledby="drill-title">
+    <div class="dialog-head">
+      <div>
+        <h3 id="drill-title">Detail rilis</h3>
+        <p id="drill-sub" class="dialog-sub">Delapan game dengan total ulasan tertinggi pada bulan terpilih</p>
+      </div>
+      <button id="drill-close-btn" type="button" class="btn btn-quiet" aria-label="Tutup dialog detail">
+        <svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+        <span>Tutup</span>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <div id="drill-stats" class="dialog-stats"></div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Game</th>
+              <th>Genre</th>
+              <th class="num">Harga</th>
+              <th class="num">Positif</th>
+              <th class="num">Ulasan</th>
+            </tr>
+          </thead>
+          <tbody id="drill-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="chart-tooltip" class="chart-tooltip" role="tooltip" aria-hidden="true"></div>
+</body>
+</html>

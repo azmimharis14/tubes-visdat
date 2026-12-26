@@ -1,0 +1,117 @@
+{
+  "dataset_name": "Steam Games Dataset (FronkonGames)",
+  "kaggle_url": "https://www.kaggle.com/datasets/fronkongames/steam-games-dataset",
+  "mirror_url": "https://huggingface.co/datasets/FronkonGames/steam-games-dataset",
+  "scraper_repo": "https://github.com/FronkonGames/Steam-Games-Scraper",
+  "raw_snapshot_range": [
+    "1997-06-30",
+    "2026-09-08"
+  ],
+  "window": [
+    2006,
+    2025
+  ],
+  "raw_rows": 124146,
+  "unique_app_ids": 124146,
+  "bad_dates": 0,
+  "playtest_removed": 8135,
+  "playtest_with_price": 0,
+  "playtest_with_reviews": 0,
+  "pre_2006_excluded": 28,
+  "post_2025_excluded": 1611,
+  "clean_rows": 114372,
+  "price_outliers_over_100": 309,
+  "paid_games_clean": 96311,
+  "free_games_clean": 18061,
+  "median_paid_price": 3.49,
+  "mean_paid_price": 5.42,
+  "mac_pct": 18.6,
+  "linux_pct": 13.7,
+  "reviewed_games_clean": 82923,
+  "months_count": 240,
+  "days_count": 7305,
+  "peak_month": {
+    "ym": "2025-11",
+    "releases": 2253
+  },
+  "peak_year": {
+    "year": 2025,
+    "releases": 21713
+  },
+  "peak_day": {
+    "date": "2025-10-23",
+    "releases": 168
+  },
+  "fit_monthly_benchmarks": {
+    "linear": {
+      "r2": 0.828,
+      "rmse": 222.1,
+      "mae": 175.68
+    },
+    "poly2": {
+      "r2": 0.9661,
+      "rmse": 98.56,
+      "mae": 66.59
+    },
+    "poly3": {
+      "r2": 0.9694,
+      "rmse": 93.64,
+      "mae": 62.66
+    },
+    "exponential": {
+      "r2": 0.4753,
+      "rmse": 387.87,
+      "mae": 205.58
+    }
+  },
+  "top_genres_total": [
+    {
+      "genre": "Indie",
+      "count": 80552
+    },
+    {
+      "genre": "Action",
+      "count": 46161
+    },
+    {
+      "genre": "Adventure",
+      "count": 45109
+    },
+    {
+      "genre": "Casual",
+      "count": 50158
+    },
+    {
+      "genre": "Simulation",
+      "count": 24099
+    },
+    {
+      "genre": "Strategy",
+      "count": 22374
+    },
+    {
+      "genre": "RPG",
+      "count": 20957
+    },
+    {
+      "genre": "Free To Play",
+      "count": 12157
+    },
+    {
+      "genre": "Early Access",
+      "count": 11073
+    },
+    {
+      "genre": "Sports",
+      "count": 4881
+    },
+    {
+      "genre": "Racing",
+      "count": 4076
+    },
+    {
+      "genre": "Massively Multiplayer",
+      "count": 2523
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Deklarasi Penggunaan AI: Kelompok Steam Release Atlas</title>
+<style>
+  @page { size: A4 portrait; margin: 16mm; }
+  body { font-family: 'Segoe UI', Calibri, Arial, sans-serif; color: #171C24; font-size: 9.8pt; line-height: 1.5; margin: 0; }
+  .head { border-bottom: 2px solid #171C24; padding-bottom: 8pt; margin-bottom: 14pt; }
+  .kicker { font-family: Consolas, monospace; font-size: 8pt; color: #B83222; font-weight: 700; }
+  h1 { font-family: Georgia, serif; font-size: 18pt; margin: 3pt 0 2pt; }
+  h2 { font-family: Georgia, serif; font-size: 12.5pt; color: #1F364D; border-bottom: 1px solid #CFC8B8; padding-bottom: 3pt; margin: 14pt 0 6pt; }
+  blockquote { background: #F6F3EC; border-left: 3px solid #1F364D; margin: 8pt 0 12pt; padding: 8pt 12pt; font-style: italic; }
+  table { width: 100%; border-collapse: collapse; margin: 8pt 0 12pt; font-size: 8.8pt; }
+  th, td { border: 1px solid #CFC8B8; padding: 6pt 7pt; text-align: left; vertical-align: top; }
+  th { background: #F6F3EC; font-weight: 700; }
+  .prompt-card { border: 1px solid #CFC8B8; background: #FAF8F4; padding: 8pt 10pt; margin-bottom: 8pt; font-size: 8.8pt; }
+  .prompt-card strong { color: #1F364D; }
+  code { font-family: Consolas, monospace; font-size: 8.4pt; background: #EFEAE0; padding: 1pt 3pt; }
+</style>
+</head>
+<body>
+  <div class="head">
+    <div class="kicker">LEMBAR DEKLARASI PENGGUNAAN ARTIFICIAL INTELLIGENCE (AI)</div>
+    <h1>CAK4XBB3 Visualisasi Data: Tugas Besar UAS</h1>
+    <div style="font-size:9pt;color:#4B5563;">Topik: Analisis Deret Waktu Ekosistem Rilis Game Steam (2006 sampai 2025)</div>
+  </div>
+
+  <h2>Pernyataan Orisinalitas dan Tanggung Jawab</h2>
+  <blockquote>
+    "Saya/Kami, <strong>Muhammad Haris Azmi / 103012300044</strong>, <strong>Adika Ghivan Pratama / 103012300212</strong>, <strong>Raihan Muhammad Althaf Husen / 103012300139</strong>, dan <strong>Darrel Saverio / 103012300426</strong>, menyatakan bahwa kami <strong>menggunakan</strong> alat AI generatif dalam pengerjaan tugas ini. Seluruh interpretasi, insight, dan kesimpulan yang disampaikan merupakan hasil pemahaman kami sendiri."
+  </blockquote>
+
+  <h2>Tabel Rincian Penggunaan AI Generatif</h2>
+  <table>
+    <tr><th style="width:5%;">No</th><th style="width:20%;">Nama Tools AI</th><th style="width:23%;">Bagian yang Dibantu</th><th>Bentuk Bantuan / Tujuan Prompt</th><th style="width:14%;">Tingkat Ketergantungan</th></tr>
+    <tr><td>1</td><td>Google Gemini / Antigravity</td><td>Eksplorasi &amp; Preprocessing Data</td><td>Membantu menulis skrip Python pembersihan <code>steam_games.parquet</code> (124.146 entri), identifikasi 8.135 entri Playtest, pembatasan 309 outlier harga &gt;$100, serta agregasi CSV/JSON harian, bulanan, dan tahunan.</td><td>Sedang</td></tr>
+    <tr><td>2</td><td>Google Gemini / Antigravity</td><td>Visualisasi Matplotlib, Seaborn, Plotly &amp; Web Vercel</td><td>Membantu merancang sintaks direct labeling tanpa tumpang tindih, zona NaN <code>axvspan</code>, perbandingan <code>numpy.polyfit</code>, animasi <code>FuncAnimation</code>, dan antarmuka web statis HTML/CSS/SVG siap deploy ke Vercel.</td><td>Sedang</td></tr>
+    <tr><td>3</td><td>Google Gemini / Antigravity</td><td>Laporan, Slide &amp; Audit Rubrik</td><td>Membantu penataan laporan PDF 5 halaman, slide PPTX 10 slide, naskah presentasi, dan pengujian kesesuaian rubrik serta aksesibilitas antislop.</td><td>Rendah</td></tr>
+  </table>
+
+  <h2>Log Ringkas Prompting yang Dipakai</h2>
+  <div class="prompt-card">
+    <strong>Sesi 1: Analisis Ketentuan Tugas &amp; Pengambilan Dataset Steam</strong><br>
+    <em>Prompt:</em> Meminta pembacaan <code>Midterm Project.pdf</code>, penggunaan dataset <code>fronkongames/steam-games-dataset</code>, serta penambahan fitur animasi dan interaktif sesuai permintaan dosen UAS.<br>
+    <em>Respons AI:</em> Merangkum seluruh syarat 4 halaman PDF, mengunduh mirror resmi FronkonGames dari Hugging Face (karena Kaggle mengembalikan HTTP 404 tanpa login), dan mengaudit 124.146 baris data.
+  </div>
+  <div class="prompt-card">
+    <strong>Sesi 2: Web Interaktif Siap Deploy Vercel &amp; Penerapan Antislop</strong><br>
+    <em>Prompt:</em> Menetapkan deployment Vercel, mencantumkan nama dan NIM 4 anggota kelompok, serta menerapkan skill antislop pada pembuatan antarmuka web.<br>
+    <em>Respons AI:</em> Merancang <code>DESIGN.md</code>, memeriksa rasio kontras WCAG AA di kedua tema, lalu membangun aplikasi web statis modular dengan enam plate visualisasi interaktif beranimasi.
+  </div>
+  <div class="prompt-card">
+    <strong>Sesi 3: Notebook Runnable, Audit Visual &amp; Dokumen Akhir</strong><br>
+    <em>Prompt:</em> Lanjutkan penyelesaian notebook, laporan, slide presentasi, dan verifikasi penuh seluruh hasil agar memenuhi semua ketentuan UAS.<br>
+    <em>Respons AI:</em> Mengeksekusi notebook <code>.ipynb</code> end-to-end tanpa error, memperbaiki overlap label pada grafik musiman/MA serta bug <code>text.parse_math</code> pada Matplotlib, lalu membangun PDF laporan, slide, dan verifikasi Chrome CDP.
+  </div>
+
+  <h2>Metode Lampiran Bukti Screenshot Prompting</h2>
+  <p>Sesuai Bagian 6 pada <code>Midterm Project.pdf</code> (Opsi <strong>b</strong>), tangkapan layar asli percakapan AI disimpan terpisah dengan nama berkas <code>Screenshot_AI_103012300044.pdf</code> (atau kumpulan gambar <code>Screenshot_AI_103012300044.png</code>) dan dikumpulkan bersama berkas <code>docs/DEKLARASI_AI.md</code>. Pastikan tangkapan layar menampilkan nama platform AI, prompt yang diajukan, dan respons yang diberikan.</p>
+</body>
+</html>
