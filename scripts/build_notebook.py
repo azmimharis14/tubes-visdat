@@ -43,7 +43,7 @@ def build() -> nbf.NotebookNode:
 | 3 | Raihan Muhammad Althaf Husen | 103012300139 |
 | 4 | Darrel Saverio | 103012300426 |
 
-**Tautan Demo Interaktif & Animasi (Vercel):** `[ISI_URL_VERCEL_SETELAH_DEPLOY]`
+**Tautan Demo Interaktif & Animasi (Vercel):** https://tubes-visdat-iota.vercel.app
 
 ---
 

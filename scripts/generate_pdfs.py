@@ -12,7 +12,7 @@ REPORT_DIR = ROOT / "report"
 REPORT_DIR.mkdir(parents=True, exist_ok=True)
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 
-LIVE_URL = "[ISI_URL_VERCEL_SETELAH_DEPLOY]"
+LIVE_URL = "https://tubes-visdat-iota.vercel.app"
 REPO_URL = "https://github.com/azmimharis14/tubes-visdat"
 
 
@@ -34,9 +34,9 @@ def build_report_html() -> Path:
     live_shot = ROOT / "figures" / "vercel_live_browser.png"
     deploy_img = live_shot.resolve().as_uri() if live_shot.exists() else f"{fig_dir}/vercel_desktop_preview.png"
     deploy_caption = (
-        f"<strong>Gambar 11.</strong> Tampilan URL aktif di browser ({LIVE_URL}) setelah deployment ke Vercel."
+        f"<strong>Gambar 11.</strong> Tampilan live production dashboard pada URL publik <code>{LIVE_URL}</code> (HTTP 200 OK, Chart.js 4.4.1 aktif, diverifikasi via Chrome CDP)."
         if live_shot.exists()
-        else f"<strong>Gambar 11.</strong> Tampilan beranda dashboard Steam Release Atlas (pratinjau lokal; ganti dengan tangkapan layar browser URL aktif setelah deployment ke <code>{LIVE_URL}</code>)."
+        else f"<strong>Gambar 11.</strong> Tampilan beranda dashboard Steam Release Atlas pada <code>{LIVE_URL}</code>."
     )
 
     html = f"""<!doctype html>

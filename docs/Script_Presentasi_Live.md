@@ -2,7 +2,7 @@
 
 **Judul:** Steam Release Atlas: Dua Dekade Rilis Game Steam (2006 sampai 2025)
 **Format:** Presentasi live dengan **8 slide** + **demo langsung dari URL Vercel aktif** (bukan `localhost`)
-**URL Live:** `[ISI_URL_VERCEL_SETELAH_DEPLOY]`
+**URL Live:** https://tubes-visdat-iota.vercel.app
 **Repository GitHub:** https://github.com/azmimharis14/tubes-visdat
 
 > Catatan: Acuan `Final_Project.pdf` meminta **presentasi live 10 menit** menggunakan URL publik, tanpa kewajiban video rekaman.

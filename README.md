@@ -2,7 +2,7 @@
 
 > Dashboard visualisasi data deret waktu interaktif dan beranimasi dari 114.372 game terpublikasi di Steam (2006 sampai 2025) berdasarkan dataset publik FronkonGames.
 
-Demo: `[ISI_URL_VERCEL_SETELAH_DEPLOY]`
+Demo: https://tubes-visdat-iota.vercel.app
 
 ## Isi Dashboard
 - Chart 1: Line Chart (`Chart.js`) menampilkan jumlah rilis game baru Steam per bulan, kuartal, dan tahun (2006 sampai 2025) lengkap dengan penanda tonggak Greenlight (2012), Steam Direct (2017), Pandemi (2020), dan puncak November 2025 (2.253 game).

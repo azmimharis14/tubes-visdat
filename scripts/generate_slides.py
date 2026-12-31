@@ -20,7 +20,7 @@ OUT_PPTX = OUT_DIR / "Presentasi_Tugas_Besar_UAS_Visdat.pptx"
 OUT_PDF = OUT_DIR / "Presentasi_Tugas_Besar_UAS_Visdat.pdf"
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 
-LIVE_URL = "[ISI_URL_VERCEL_SETELAH_DEPLOY]"
+LIVE_URL = "https://tubes-visdat-iota.vercel.app"
 REPO_URL = "https://github.com/azmimharis14/tubes-visdat"
 TOTAL_SLIDES = 8
 
