@@ -413,7 +413,8 @@ def build_ai_decl_html() -> Path:
     <tr><td>1</td><td>Google Gemini</td><td>Eksplorasi &amp; Preprocessing Data</td><td>Membantu menulis skrip Python pembersihan <code>steam_games.parquet</code> (124.146 entri), identifikasi 8.135 entri Playtest, pembatasan 309 outlier harga &gt;$100, serta agregasi CSV/JSON.</td><td>Sedang</td></tr>
     <tr><td>2</td><td>Google Gemini</td><td>Visualisasi Matplotlib, Seaborn, Plotly &amp; Animasi</td><td>Membantu merancang sintaks direct labeling tanpa tumpang tindih, zona NaN <code>axvspan</code>, perbandingan <code>numpy.polyfit</code>, dan animasi <code>FuncAnimation</code> di notebook.</td><td>Sedang</td></tr>
     <tr><td>3</td><td>Google Gemini / Antigravity</td><td>Migrasi Chart.js, QA &amp; Dokumen Akhir</td><td>Membantu memigrasikan 4 chart utama (+ seasonal overlay) ke Chart.js 4.4.1, menjalankan pengujian Chrome CDP, menyusun laporan 5 halaman, slide 8 halaman, dan naskah presentasi live.</td><td>Sedang</td></tr>
-    <tr><td>4</td><td>Claude</td><td>Review Kesesuaian Rubrik &amp; Revisi</td><td>Membantu mengaudit kesesuaian proyek terhadap <code>Final_Project.pdf</code> dan menyusun daftar perbaikan <code>REVISI_UAS_Visdat.md</code>.</td><td>Rendah</td></tr>
+    <tr><td>4</td><td>Google Gemini<br><span style="font-size:7pt;">share.gemini.google/MmBu1yACt0wS</span></td><td>Validasi Statistik &amp; Pemahaman Kode</td><td>Memvalidasi alasan pembersihan Playtest/outlier, menjelaskan <code>options.interaction</code>, <code>legend</code>, bug Proxy <code>TypeError</code> Chart.js 4, serta trade-off NaN MA dan risiko ekstrapolasi Poly-3.</td><td>Rendah</td></tr>
+    <tr><td>5</td><td>Claude</td><td>Review Kesesuaian Rubrik &amp; Revisi</td><td>Membantu mengaudit kesesuaian proyek terhadap <code>Final_Project.pdf</code> dan menyusun daftar perbaikan <code>REVISI_UAS_Visdat.md</code>.</td><td>Rendah</td></tr>
   </table>
 
   <h2>Ringkasan Log Prompting</h2>
@@ -431,7 +432,7 @@ def build_ai_decl_html() -> Path:
   </div>
 
   <h2>Metode Lampiran Bukti Screenshot Asli Percakapan AI</h2>
-  <p>Sesuai ketentuan <strong>Bagian 7 pada <code>Final_Project.pdf</code></strong> (Opsi <strong>b</strong>), tangkapan layar asli percakapan dari <strong>Google Gemini / Antigravity</strong> dan <strong>Claude</strong> disimpan terpisah dalam berkas <code>Screenshot_AI_103012300044.pdf</code> (atau kumpulan gambar <code>Screenshot_AI_103012300044_*.png</code>) dan dikumpulkan bersama berkas <code>docs/DEKLARASI_AI.md</code>. Screenshot wajib menampilkan nama platform AI, prompt pengguna, dan respons AI.</p>
+  <p>Sesuai ketentuan <strong>Bagian 7 pada <code>Final_Project.pdf</code></strong> (Opsi <strong>b</strong>), tangkapan layar asli percakapan dikompilasi ke <code>report/Screenshot_AI_103012300044.pdf</code>. Bukti sesi <strong>Google Gemini</strong> (<code>https://share.gemini.google/MmBu1yACt0wS</code>) sudah terlampir lengkap; pastikan tangkapan layar asli sesi <strong>Antigravity</strong> dan <strong>Claude</strong> juga ditambahkan sebelum unggah akhir ke LMS.</p>
 </body>
 </html>
 """
@@ -440,11 +441,123 @@ def build_ai_decl_html() -> Path:
     return out_html
 
 
+def build_screenshot_ai_html() -> Path:
+    shot_dir = (ROOT / "docs" / "ai_screenshots").resolve().as_uri()
+    html = f"""<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Screenshot_AI_103012300044: Lampiran Bukti Percakapan AI</title>
+<style>
+  @page {{ size: A4 portrait; margin: 10mm 12mm; }}
+  * {{ box-sizing: border-box; }}
+  body {{ margin: 0; font-family: 'Segoe UI', Calibri, Arial, sans-serif; color: #171F29; font-size: 8.8pt; line-height: 1.4; background: #FFFFFF; }}
+  .page {{ page-break-after: always; break-after: page; display: flex; flex-direction: column; justify-content: space-between; min-height: 274mm; }}
+  .page:last-child {{ page-break-after: auto; break-after: auto; }}
+  .head {{ border-bottom: 2px solid #146294; padding-bottom: 5pt; margin-bottom: 8pt; }}
+  .kicker {{ font-family: Consolas, monospace; font-size: 7.5pt; color: #146294; font-weight: 700; }}
+  h1 {{ font-size: 16pt; margin: 2pt 0 2pt; }}
+  h2 {{ font-size: 11pt; color: #146294; margin: 6pt 0 4pt; border-bottom: 1px solid #CAD4DF; padding-bottom: 2pt; }}
+  table {{ width: 100%; border-collapse: collapse; margin: 5pt 0 8pt; font-size: 8.1pt; }}
+  th, td {{ border: 1px solid #CAD4DF; padding: 4.5pt 6pt; text-align: left; vertical-align: top; }}
+  th {{ background: #F1F4F7; font-weight: 700; }}
+  .meta-box {{ background: #F1F4F7; border-left: 3px solid #146294; padding: 6pt 9pt; margin: 6pt 0; font-size: 8.2pt; }}
+  .shot-wrap {{ flex: 1; display: flex; align-items: center; justify-content: center; border: 1px solid #CAD4DF; background: #0F0D0E; padding: 3mm; margin: 4pt 0; min-height: 0; }}
+  .shot-wrap img {{ max-width: 100%; max-height: 222mm; object-fit: contain; display: block; }}
+  .cap {{ font-size: 7.8pt; color: #3F4F5E; margin-top: 2pt; }}
+  .foot {{ border-top: 0.8px solid #CAD4DF; padding-top: 3pt; font-size: 7.2pt; color: #536475; display: flex; justify-content: space-between; font-family: Consolas, monospace; }}
+  code {{ font-family: Consolas, monospace; font-size: 7.8pt; background: #E6EDF3; padding: 0.5pt 2.5pt; }}
+</style>
+</head>
+<body>
+  <section class="page">
+    <div>
+      <div class="head">
+        <div class="kicker">LAMPIRAN BUKTI PENGGUNAAN AI | BAGIAN 7 FINAL_PROJECT.PDF (OPSI B)</div>
+        <h1>Screenshot_AI_103012300044</h1>
+        <div style="font-size:8.8pt;color:#3F4F5E;">Kelompok Steam Release Atlas | CAK4XBB3 Visualisasi Data</div>
+      </div>
+
+      <h2>Anggota Kelompok</h2>
+      <table>
+        <tr><th style="width:10%;">No</th><th>Nama Lengkap</th><th style="width:26%;">NIM</th></tr>
+        <tr><td>1</td><td>Muhammad Haris Azmi</td><td style="font-family:Consolas,monospace;">103012300044</td></tr>
+        <tr><td>2</td><td>Adika Ghivan Pratama</td><td style="font-family:Consolas,monospace;">103012300212</td></tr>
+        <tr><td>3</td><td>Raihan Muhammad Althaf Husen</td><td style="font-family:Consolas,monospace;">103012300139</td></tr>
+        <tr><td>4</td><td>Darrel Saverio</td><td style="font-family:Consolas,monospace;">103012300426</td></tr>
+      </table>
+
+      <h2>Daftar Bukti Percakapan AI</h2>
+      <table>
+        <tr><th style="width:8%;">No</th><th style="width:24%;">Platform AI</th><th style="width:28%;">Topik Prompt</th><th>Status Lampiran</th></tr>
+        <tr><td>1</td><td>Google Gemini<br><span style="font-size:7pt;">share.gemini.google/MmBu1yACt0wS</span></td><td>Bagian 1: Validasi statistik pembersihan 8.135 Playtest &amp; outlier harga</td><td><strong>Terlampir (Halaman 2)</strong></td></tr>
+        <tr><td>2</td><td>Google Gemini<br><span style="font-size:7pt;">share.gemini.google/MmBu1yACt0wS</span></td><td>Bagian 2: Teknis Chart.js 4.4.1 (<code>interaction</code>, <code>legend</code>, Proxy <code>TypeError</code>)</td><td><strong>Terlampir (Halaman 3)</strong></td></tr>
+        <tr><td>3</td><td>Google Gemini<br><span style="font-size:7pt;">share.gemini.google/MmBu1yACt0wS</span></td><td>Bagian 3: Moving Average (<code>w-1</code> NaN), Eksponensial, &amp; risiko Poly-3</td><td><strong>Terlampir (Halaman 4)</strong></td></tr>
+        <tr><td>4</td><td>Google Gemini / Antigravity</td><td>Pembangunan awal, migrasi Chart.js, QA CDP, &amp; regenerasi dokumen</td><td><em>Tambahkan screenshot sesi asli sebelum kirim ke LMS</em></td></tr>
+        <tr><td>5</td><td>Claude</td><td>Audit rubrik <code>Final_Project.pdf</code> &amp; daftar revisi <code>REVISI_UAS_Visdat.md</code></td><td><em>Tambahkan screenshot sesi asli sebelum kirim ke LMS</em></td></tr>
+      </table>
+
+      <div class="meta-box">
+        <strong>Tautan Berbagi Asli Google Gemini:</strong> <code>https://share.gemini.google/MmBu1yACt0wS</code><br>
+        Tangkapan layar pada Halaman 2 sampai 4 dipotong secara vertikal tanpa mengubah isi piksel asli dari tangkapan layar gulir pengguna agar prompt, tabel, kode, rumus, dan footer platform <strong>Google Gemini</strong> dapat dibaca jelas. Seluruh interpretasi dan kesimpulan proyek tetap menjadi tanggung jawab pemahaman kelompok.
+      </div>
+    </div>
+    <div class="foot"><span>Screenshot_AI_103012300044 | Steam Release Atlas</span><span>Halaman 1 dari 4</span></div>
+  </section>
+
+  <section class="page">
+    <div>
+      <div class="head">
+        <div class="kicker">BUKTI 1 / 3 | PLATFORM: GOOGLE GEMINI</div>
+        <h2 style="margin:2pt 0 0;border:none;">Validasi Statistik Pembersihan Data &amp; Dampak Playtest</h2>
+        <div style="font-size:7.6pt;color:#536475;font-family:Consolas,monospace;">Sumber: https://share.gemini.google/MmBu1yACt0wS</div>
+      </div>
+      <div class="shot-wrap"><img src="{shot_dir}/gemini_p1_preprocessing.png" alt="Screenshot asli Gemini bagian 1: pembersihan data"></div>
+      <div class="cap"><strong>Gambar A1.</strong> Tangkapan layar asli bagian 1 sesi Google Gemini (prompt validasi filter 124.146 ke 114.372 entri, 8.135 Playtest, 28 pra-2006, 1.611 parsial 2026, dan 309 outlier harga &gt;$100).</div>
+    </div>
+    <div class="foot"><span>Screenshot_AI_103012300044 | Google Gemini</span><span>Halaman 2 dari 4</span></div>
+  </section>
+
+  <section class="page">
+    <div>
+      <div class="head">
+        <div class="kicker">BUKTI 2 / 3 | PLATFORM: GOOGLE GEMINI</div>
+        <h2 style="margin:2pt 0 0;border:none;">Mekanisme Chart.js 4.4.1 &amp; Penyebab Bug Proxy TypeError</h2>
+        <div style="font-size:7.6pt;color:#536475;font-family:Consolas,monospace;">Sumber: https://share.gemini.google/MmBu1yACt0wS</div>
+      </div>
+      <div class="shot-wrap"><img src="{shot_dir}/gemini_p2_chartjs.png" alt="Screenshot asli Gemini bagian 2: Chart.js 4.4.1"></div>
+      <div class="cap"><strong>Gambar A2.</strong> Tangkapan layar asli bagian 2 sesi Google Gemini (prompt penjelasan <code>options.interaction</code>, <code>plugins.legend</code>, dan bug Proxy scriptable option pada plugin direct label).</div>
+    </div>
+    <div class="foot"><span>Screenshot_AI_103012300044 | Google Gemini</span><span>Halaman 3 dari 4</span></div>
+  </section>
+
+  <section class="page">
+    <div>
+      <div class="head">
+        <div class="kicker">BUKTI 3 / 3 | PLATFORM: GOOGLE GEMINI (FOOTER PLATFORM TERLIHAT)</div>
+        <h2 style="margin:2pt 0 0;border:none;">Trade-off Moving Average (NaN), Eksponensial &amp; Poly-3</h2>
+        <div style="font-size:7.6pt;color:#536475;font-family:Consolas,monospace;">Sumber: https://share.gemini.google/MmBu1yACt0wS</div>
+      </div>
+      <div class="shot-wrap"><img src="{shot_dir}/gemini_p3_trend_ma.png" alt="Screenshot asli Gemini bagian 3: Moving Average dan model fitting"></div>
+      <div class="cap"><strong>Gambar A3.</strong> Tangkapan layar asli bagian 3 sesi Google Gemini (penjelasan <code>w - 1</code> nilai NaN, kelemahan model Eksponensial pasca-2020, dan risiko ekstrapolasi Polinomial Ordo 3) beserta bar platform asli <em>Minta Gemini</em>.</div>
+    </div>
+    <div class="foot"><span>Screenshot_AI_103012300044 | Google Gemini</span><span>Halaman 4 dari 4</span></div>
+  </section>
+</body>
+</html>
+"""
+    out_html = REPORT_DIR / "screenshot_ai.html"
+    out_html.write_text(html, encoding="utf-8")
+    return out_html
+
+
 def main() -> None:
     report_html = build_report_html()
     ai_html = build_ai_decl_html()
+    ss_ai_html = build_screenshot_ai_html()
     render_pdf(report_html, REPORT_DIR / "Laporan_Tugas_Besar_UAS_Visdat.pdf")
     render_pdf(ai_html, REPORT_DIR / "Deklarasi_Penggunaan_AI.pdf")
+    render_pdf(ss_ai_html, REPORT_DIR / "Screenshot_AI_103012300044.pdf")
 
 
 if __name__ == "__main__":

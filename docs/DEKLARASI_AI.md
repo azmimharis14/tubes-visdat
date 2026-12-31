@@ -13,7 +13,8 @@
 | 1 | Google Gemini | Eksplorasi & Preprocessing Data | Membantu menulis skrip Python untuk membaca `steam_games.parquet` (124.146 entri), mendeteksi 8.135 entri Playtest serta 309 outlier harga >$100, dan menghasilkan agregasi CSV/JSON harian, bulanan, serta tahunan (2006 sampai 2025). | Sedang |
 | 2 | Google Gemini | Visualisasi Matplotlib, Seaborn, Plotly & Animasi | Membantu merancang kode *direct labeling* anti-tumpang tindih, area arsiran NaN `axvspan`, perbandingan fitting `numpy.polyfit` + residual, serta animasi `FuncAnimation` di notebook. | Sedang |
 | 3 | Google Gemini / Antigravity | Migrasi Dashboard Chart.js, Verifikasi & Dokumen Akhir | Membantu memigrasikan chart utama web ke Chart.js 4.4.1 (line, stacked area, multi-line, bar, seasonal overlay), menjalankan pengujian Chrome CDP, menyusun laporan 5 halaman, slide 8 halaman, dan naskah presentasi live 10 menit sesuai `Final_Project.pdf`. | Sedang |
-| 4 | Claude | Review Kesesuaian Rubrik & Revisi | Membantu mengaudit kesesuaian proyek terhadap `Final_Project.pdf` dan menyusun daftar perbaikan `REVISI_UAS_Visdat.md` (penggunaan Chart.js, deployment Vercel, batas 8 slide, struktur laporan, README, dan deklarasi AI). | Rendah |
+| 4 | Google Gemini ([share link](https://share.gemini.google/MmBu1yACt0wS)) | Validasi Statistik & Pemahaman Kode Presentasi | Memvalidasi alasan statistik pembersihan Playtest/outlier, menjelaskan `options.interaction` / `legend` / bug Proxy `TypeError` Chart.js 4, serta menjelaskan trade-off NaN Moving Average dan risiko ekstrapolasi Polinomial Ordo 3. | Rendah |
+| 5 | Claude | Review Kesesuaian Rubrik & Revisi | Membantu mengaudit kesesuaian proyek terhadap `Final_Project.pdf` dan menyusun daftar perbaikan `REVISI_UAS_Visdat.md` (penggunaan Chart.js, deployment Vercel, batas 8 slide, struktur laporan, README, dan deklarasi AI). | Rendah |
 
 *Catatan kejujuran:* Seluruh anggota kelompok memeriksa ulang kode, angka, dan insight sehingga mampu menjelaskan isi dashboard, pembersihan data, serta temuan utama secara mandiri saat sesi tanya jawab bersama dosen.
 
@@ -35,8 +36,14 @@
 
 ---
 
+#### Sesi 4: Validasi Konsep Statistik & Teknis Chart.js untuk Presentasi (Google Gemini)
+- **Tautan Berbagi Asli:** https://share.gemini.google/MmBu1yACt0wS
+- **Tujuan Prompt:** Meminta penjelasan terstruktur mengenai validitas pembersihan 8.135 Playtest & pembatasan 309 outlier harga, cara kerja `options.interaction` / `plugins.legend` / Proxy `TypeError` di Chart.js 4.4.1, serta alasan trade-off `w - 1` NaN pada Moving Average dan risiko ekstrapolasi Polinomial Ordo 3.
+- **Ringkasan Respons AI:** Gemini memberikan tabel evaluasi bias statistik, analisis dampak dilusi harga sekitar 6,64% jika Playtest tidak dihapus, penjelasan teknis Proxy scriptable option Chart.js, serta poin penjelasan siap presentasi.
+
+---
+
 ### Lampiran Bukti Screenshot Asli Percakapan AI (Opsi b)
-Sesuai ketentuan **Bagian 7 pada `Final_Project.pdf`** (Opsi **b**), setiap penggunaan AI pada tabel di atas **wajib** dilampirkan tangkapan layar asli percakapan (menampilkan nama platform AI, prompt pengguna, dan respons AI):
-1. Ambil tangkapan layar asli dari sesi **Google Gemini / Antigravity** dan **Claude** yang digunakan oleh kelompok.
-2. Gabungkan menjadi satu berkas `Screenshot_AI_103012300044.pdf` (atau kumpulan gambar `Screenshot_AI_103012300044_*.png`).
-3. Lampirkan bersama `docs/DEKLARASI_AI.md` dan `report/Deklarasi_Penggunaan_AI.pdf` saat pengumpulan akhir.
+Sesuai ketentuan **Bagian 7 pada `Final_Project.pdf`** (Opsi **b**), tangkapan layar asli percakapan dilampirkan pada **`report/Screenshot_AI_103012300044.pdf`**:
+- **Sudah terlampir:** 3 bagian lengkap tangkapan layar asli sesi **Google Gemini** (`https://share.gemini.google/MmBu1yACt0wS`) yang tersimpan di `docs/ai_screenshots/` dan dikompilasi ke `report/Screenshot_AI_103012300044.pdf`.
+- **Masih perlu ditambahkan sebelum unggah ke LMS:** tangkapan layar asli sesi **Google Gemini / Antigravity** (saat pengerjaan awal & migrasi Chart.js) dan sesi **Claude** (yang menghasilkan `REVISI_UAS_Visdat.md`), agar setiap platform pada tabel deklarasi memiliki bukti visual masing-masing.

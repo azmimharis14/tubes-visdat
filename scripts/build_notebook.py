@@ -643,9 +643,10 @@ display(HTML(js_html))
 | 1 | Google Gemini | Eksplorasi & Preprocessing Data | Membantu menulis skrip Python pembersihan `steam_games.parquet` (deteksi 8.135 Playtest, 309 outlier harga >$100, agregasi harian/bulanan/tahunan) | Sedang |
 | 2 | Google Gemini | Visualisasi Matplotlib, Seaborn, Plotly & Animasi | Membantu menyusun sintaks direct labeling tanpa tumpang tindih, area NaN `axvspan`, perbandingan `numpy.polyfit`, dan animasi `FuncAnimation` | Sedang |
 | 3 | Google Gemini / Antigravity | Migrasi Chart.js, QA & Dokumen Akhir | Membantu memigrasikan chart utama web ke Chart.js 4.4.1 via CDN, verifikasi Chrome CDP, laporan 5 halaman, slide 8 halaman, dan naskah presentasi live | Sedang |
-| 4 | Claude | Review Kesesuaian Rubrik & Revisi | Membantu mengaudit kesesuaian proyek terhadap `Final_Project.pdf` dan menyusun daftar revisi `REVISI_UAS_Visdat.md` | Rendah |
+| 4 | Google Gemini (`share.gemini.google/MmBu1yACt0wS`) | Validasi Statistik & Pemahaman Kode Presentasi | Memvalidasi alasan pembersihan Playtest/outlier, menjelaskan `options.interaction` / `legend` / bug Proxy `TypeError` Chart.js 4, serta trade-off NaN MA dan risiko ekstrapolasi Poly-3 | Rendah |
+| 5 | Claude | Review Kesesuaian Rubrik & Revisi | Membantu mengaudit kesesuaian proyek terhadap `Final_Project.pdf` dan menyusun daftar revisi `REVISI_UAS_Visdat.md` | Rendah |
 
-**Metode Lampiran Screenshot Prompting:** Dikumpulkan terpisah dalam satu berkas/folder bernama **`Screenshot_AI_103012300044`** (opsi **b** pada Bagian 7 panduan `Final_Project.pdf`), berisi tangkapan layar **asli** percakapan Google Gemini / Antigravity dan Claude (nama platform, prompt, dan respons) serta ringkasan log prompt pada berkas `docs/DEKLARASI_AI.md`.
+**Metode Lampiran Screenshot Prompting:** Dikumpulkan pada **`report/Screenshot_AI_103012300044.pdf`** (opsi **b** pada Bagian 7 panduan `Final_Project.pdf`). Bukti tangkapan layar asli sesi Google Gemini (`https://share.gemini.google/MmBu1yACt0wS`) sudah terlampir; tambahkan screenshot asli sesi Antigravity dan Claude sebelum unggah akhir ke LMS. Ringkasan log prompt tersedia pada `docs/DEKLARASI_AI.md`.
 
 ---
 
