@@ -378,61 +378,87 @@ def build_ai_decl_html() -> Path:
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>Deklarasi Penggunaan AI: Kelompok Steam Release Atlas</title>
+<title>Lembar Deklarasi Penggunaan AI: Steam Release Atlas</title>
 <style>
-  @page { size: A4 portrait; margin: 10mm 12mm; }
-  body { font-family: 'Segoe UI', Calibri, Arial, sans-serif; color: #171F29; font-size: 8.6pt; line-height: 1.36; margin: 0; }
-  .head { border-bottom: 2px solid #146294; padding-bottom: 6pt; margin-bottom: 9pt; }
-  .kicker { font-family: Consolas, monospace; font-size: 7.8pt; color: #146294; font-weight: 700; }
-  h1 { font-size: 16pt; margin: 2pt 0 2pt; }
-  h2 { font-size: 11pt; color: #146294; border-bottom: 1px solid #CAD4DF; padding-bottom: 2pt; margin: 9pt 0 4pt; }
-  blockquote { background: #F1F4F7; border-left: 3px solid #146294; margin: 5pt 0 8pt; padding: 6pt 10pt; font-style: italic; }
-  table { width: 100%; border-collapse: collapse; margin: 5pt 0 8pt; font-size: 8.2pt; }
-  th, td { border: 1px solid #CAD4DF; padding: 4.5pt 6pt; text-align: left; vertical-align: top; }
-  th { background: #F1F4F7; font-weight: 700; }
-  .prompt-card { border: 1px solid #CAD4DF; background: #F8FAFC; padding: 5.5pt 8pt; margin-bottom: 5.5pt; font-size: 8.2pt; }
-  .prompt-card strong { color: #146294; }
-  code { font-family: Consolas, monospace; font-size: 8.2pt; background: #E6EDF3; padding: 1pt 3pt; }
+  @page { size: A4 portrait; margin: 13mm 14mm; }
+  body { font-family: 'Segoe UI', Calibri, Arial, sans-serif; color: #171F29; font-size: 9pt; line-height: 1.44; margin: 0; }
+  h1 { font-size: 15.5pt; margin: 0 0 5pt; color: #111827; font-weight: 700; }
+  p { margin: 0 0 8pt; }
+  blockquote {
+    border-left: 3.5px solid #16445C;
+    margin: 8pt 0 12pt;
+    padding: 4pt 0 4pt 12pt;
+    font-style: italic;
+    color: #171F29;
+    font-size: 9.4pt;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 8.6pt; }
+  th, td { border: 1px solid #9AA8B5; padding: 5.5pt 7pt; text-align: left; vertical-align: top; }
+  th { background: #16445C; color: #FFFFFF; font-weight: 700; border-color: #16445C; }
+  tbody tr:nth-child(even) td { background: #EEF3F6; }
+  td.num { text-align: center; width: 6%; }
+  code { font-family: Consolas, monospace; font-size: 8.4pt; background: #E6EDF3; padding: 0.5pt 2.5pt; border-radius: 2pt; }
+  .note { font-size: 8.6pt; color: #3F4F5E; border-top: 1px solid #CAD4DF; padding-top: 8pt; margin-top: 10pt; }
 </style>
 </head>
 <body>
-  <div class="head">
-    <div class="kicker">LEMBAR DEKLARASI PENGGUNAAN ARTIFICIAL INTELLIGENCE (AI)</div>
-    <h1>CAK4XBB3 Visualisasi Data: Proyek Akhir</h1>
-    <div style="font-size:9pt;color:#3F4F5E;">Topik: Steam Release Atlas, Dua Dekade Rilis Game Steam (2006 sampai 2025)</div>
-  </div>
+  <h1>Lembar Deklarasi Penggunaan AI</h1>
+  <p>Tugas Besar Proyek Akhir CAK4XBB3 Visualisasi Data &middot; <strong>Steam Release Atlas</strong> (disertakan pula pada sel markdown notebook sebelum Daftar Pustaka).</p>
 
-  <h2>Pernyataan Orisinalitas dan Tanggung Jawab</h2>
   <blockquote>
-    "Saya/Kami, <strong>Muhammad Haris Azmi / 103012300044</strong>, <strong>Adika Ghivan Pratama / 103012300212</strong>, <strong>Raihan Muhammad Althaf Husen / 103012300139</strong>, dan <strong>Darrel Saverio / 103012300426</strong>, menyatakan bahwa kami <strong>menggunakan</strong> alat AI generatif dalam pengerjaan tugas ini. Seluruh interpretasi, insight, dan kesimpulan yang disampaikan merupakan hasil pemahaman kami sendiri."
+    &ldquo;Saya, <strong>Muhammad Haris Azmi / 103012300044</strong>, bersama anggota kelompok <strong>Adika Ghivan Pratama / 103012300212</strong>, <strong>Raihan Muhammad Althaf Husen / 103012300139</strong>, dan <strong>Darrel Saverio / 103012300426</strong>, menyatakan bahwa saya/kami <strong>menggunakan</strong> alat AI generatif dalam pengerjaan tugas ini. Seluruh interpretasi, insight, dan kesimpulan yang disampaikan merupakan hasil pemahaman saya/kami sendiri.&rdquo;
   </blockquote>
 
-  <h2>Tabel Rincian Penggunaan AI Generatif</h2>
   <table>
-    <tr><th style="width:5%;">No</th><th style="width:21%;">Nama Tools AI</th><th style="width:22%;">Bagian yang Dibantu</th><th>Bentuk Bantuan / Tujuan Prompt</th><th style="width:15%;">Tingkat Ketergantungan</th></tr>
-    <tr><td>1</td><td>Google Gemini</td><td>Eksplorasi &amp; Preprocessing Data</td><td>Membantu menulis skrip Python pembersihan <code>steam_games.parquet</code> (124.146 entri), identifikasi 8.135 entri Playtest, pembatasan 309 outlier harga &gt;$100, serta agregasi CSV/JSON.</td><td>Sedang</td></tr>
-    <tr><td>2</td><td>Google Gemini</td><td>Visualisasi Matplotlib, Seaborn, Plotly &amp; Animasi</td><td>Membantu merancang sintaks direct labeling tanpa tumpang tindih, zona NaN <code>axvspan</code>, perbandingan <code>numpy.polyfit</code>, dan animasi <code>FuncAnimation</code> di notebook.</td><td>Sedang</td></tr>
-    <tr><td>3</td><td>Google Gemini / Antigravity</td><td>Migrasi Chart.js, QA &amp; Dokumen Akhir</td><td>Membantu memigrasikan 4 chart utama (+ seasonal overlay) ke Chart.js 4.4.1, menjalankan pengujian Chrome CDP, menyusun laporan 5 halaman, slide 8 halaman, dan naskah presentasi live.</td><td>Sedang</td></tr>
-    <tr><td>4</td><td>Google Gemini<br><span style="font-size:7pt;">share.gemini.google/MmBu1yACt0wS</span></td><td>Validasi Statistik &amp; Pemahaman Kode</td><td>Memvalidasi alasan pembersihan Playtest/outlier, menjelaskan <code>options.interaction</code>, <code>legend</code>, bug Proxy <code>TypeError</code> Chart.js 4, serta trade-off NaN MA dan risiko ekstrapolasi Poly-3.</td><td>Rendah</td></tr>
-    <tr><td>5</td><td>Claude</td><td>Review Kesesuaian Rubrik &amp; Revisi</td><td>Membantu mengaudit kesesuaian proyek terhadap <code>Final_Project.pdf</code> dan menyusun daftar perbaikan <code>REVISI_UAS_Visdat.md</code>.</td><td>Rendah</td></tr>
+    <thead>
+      <tr>
+        <th class="num">No</th>
+        <th style="width:20%;">Nama Tools AI</th>
+        <th style="width:20%;">Bagian yang Dibantu</th>
+        <th>Bentuk Bantuan / Tujuan Prompt</th>
+        <th style="width:15%;">Tingkat Ketergantungan</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="num">1</td>
+        <td>Google Gemini</td>
+        <td>Eksplorasi &amp; Preprocessing Data</td>
+        <td>Membantu menulis skrip Python pembersihan <code>steam_games.parquet</code> (124.146 entri), identifikasi 8.135 entri Playtest, pembatasan 309 outlier harga &gt;$100, serta agregasi CSV/JSON.</td>
+        <td>Sedang</td>
+      </tr>
+      <tr>
+        <td class="num">2</td>
+        <td>Google Gemini</td>
+        <td>Visualisasi Matplotlib, Seaborn, Plotly &amp; Animasi</td>
+        <td>Membantu merancang sintaks direct labeling tanpa tumpang tindih, zona NaN <code>axvspan</code>, perbandingan <code>numpy.polyfit</code>, dan animasi <code>FuncAnimation</code> di notebook.</td>
+        <td>Sedang</td>
+      </tr>
+      <tr>
+        <td class="num">3</td>
+        <td>Google Gemini / Antigravity</td>
+        <td>Migrasi Chart.js, QA &amp; Dokumen Akhir</td>
+        <td>Membantu memigrasikan 4 chart utama (+ seasonal overlay) ke Chart.js 4.4.1, verifikasi Chrome CDP, menyusun laporan 5 halaman, slide 8 halaman, dan naskah presentasi live.</td>
+        <td>Sedang</td>
+      </tr>
+      <tr>
+        <td class="num">4</td>
+        <td>Google Gemini<br><span style="font-size:7.6pt;">share.gemini.google/MmBu1yACt0wS</span></td>
+        <td>Validasi Statistik &amp; Pemahaman Kode</td>
+        <td>Memvalidasi alasan pembersihan Playtest/outlier, menjelaskan <code>options.interaction</code>, <code>legend</code>, bug Proxy <code>TypeError</code> Chart.js 4, serta trade-off NaN MA dan risiko ekstrapolasi Poly-3.</td>
+        <td>Rendah</td>
+      </tr>
+      <tr>
+        <td class="num">5</td>
+        <td>Claude</td>
+        <td>Review Kesesuaian Rubrik &amp; Revisi</td>
+        <td>Membantu mengaudit kesesuaian proyek terhadap <code>Final_Project.pdf</code> dan menyusun daftar perbaikan <code>REVISI_UAS_Visdat.md</code>.</td>
+        <td>Rendah</td>
+      </tr>
+    </tbody>
   </table>
 
-  <h2>Ringkasan Log Prompting</h2>
-  <div class="prompt-card">
-    <strong>Sesi 1: Eksplorasi Dataset Steam &amp; Prototipe Awal (Google Gemini / Antigravity)</strong><br>
-    Memproses dataset <code>fronkongames/steam-games-dataset</code> dari mirror resmi Hugging Face, membersihkan 8.135 Playtest, membangun notebook analisis, dan menyiapkan versi awal web visualisasi.
-  </div>
-  <div class="prompt-card">
-    <strong>Sesi 2: Audit Revisi Terhadap Final_Project.pdf (Claude)</strong><br>
-    Memeriksa kesesuaian berkas proyek terhadap acuan resmi <code>Final_Project.pdf</code>: penggunaan Chart.js, deployment Vercel, batas 8 slide, screenshot dashboard di laporan, README, dan deklarasi AI.
-  </div>
-  <div class="prompt-card">
-    <strong>Sesi 3: Eksekusi Revisi Chart.js &amp; Regenerasi Deliverable (Google Gemini / Antigravity)</strong><br>
-    Memigrasikan chart utama ke Chart.js 4.4.1 via CDN, memperbaiki bug Proxy pada plugin direct label, mengambil ulang screenshot dashboard via Chrome CDP, serta membangun ulang laporan 5 halaman, slide 8 halaman, dan README.
-  </div>
-
-  <h2>Metode Lampiran Bukti Screenshot Asli Percakapan AI</h2>
-  <p>Sesuai ketentuan <strong>Bagian 7 pada <code>Final_Project.pdf</code></strong> (Opsi <strong>b</strong>), tangkapan layar asli percakapan dikompilasi ke <code>report/Screenshot_AI_103012300044.pdf</code>. Bukti sesi <strong>Google Gemini</strong> (<code>https://share.gemini.google/MmBu1yACt0wS</code>) sudah terlampir lengkap; pastikan tangkapan layar asli sesi <strong>Antigravity</strong> dan <strong>Claude</strong> juga ditambahkan sebelum unggah akhir ke LMS.</p>
+  <p class="note"><strong>Lampiran Screenshot Prompting (Opsi b, Bagian 7 <code>Final_Project.pdf</code>):</strong> Dikumpulkan terpisah pada berkas <code>report/Screenshot_AI_103012300044.pdf</code> (saat ini memuat 3 bagian tangkapan layar asli sesi Google Gemini <code>https://share.gemini.google/MmBu1yACt0wS</code>; sesuai ketentuan, bukti tangkapan layar untuk setiap alat lain pada tabel dapat ditambahkan sebelum pengumpulan akhir ke LMS).</p>
 </body>
 </html>
 """
