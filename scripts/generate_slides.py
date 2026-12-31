@@ -260,7 +260,9 @@ def build_pptx() -> None:
     # SLIDE 7: Deployment Vercel
     s7 = prs.slides.add_slide(blank)
     add_chrome(s7, 7, "05 / DEPLOYMENT & VERIFIKASI", "Publikasi Dashboard ke Vercel & Uji Lintas Perangkat")
-    add_image_fit(s7, FIG_DIR / "vercel_desktop_preview.png", 0.55, 1.42, 7.10, 4.70)
+    live_img = FIG_DIR / "vercel_live_browser.png"
+    deploy_img = live_img if live_img.exists() else FIG_DIR / "vercel_desktop_preview.png"
+    add_image_fit(s7, deploy_img, 0.55, 1.42, 7.10, 4.70)
     add_rect(s7, 7.92, 1.42, 4.86, 4.70, PLATE, RULE)
     add_text(s7, 8.16, 1.62, 4.4, 0.30, "Langkah Deployment ke Vercel", size=13.5, color=STEAM_BLUE, bold=True)
     add_bullets(s7, 8.16, 2.02, 4.4, 2.5, [
@@ -306,6 +308,7 @@ def build_pptx() -> None:
 def build_slides_pdf() -> None:
     """Render an 8-page widescreen PDF synced with the 8-slide deck via Chrome headless."""
     fig_uri = FIG_DIR.resolve().as_uri()
+    live_name = "vercel_live_browser.png" if (FIG_DIR / "vercel_live_browser.png").exists() else "vercel_desktop_preview.png"
     html = f"""<!doctype html>
 <html lang="id">
 <head>
@@ -463,7 +466,7 @@ def build_slides_pdf() -> None:
     <div class="slide-top"><span class="kicker">05 / DEPLOYMENT &amp; VERIFIKASI</span><span class="num">07 / 08</span></div>
     <h2>Publikasi Dashboard ke Vercel &amp; Uji Lintas Perangkat</h2>
     <div class="body">
-      <div class="img-box" style="flex:1.5;"><img src="{fig_uri}/vercel_desktop_preview.png" alt="Tampilan Dashboard Vercel"></div>
+      <div class="img-box" style="flex:1.5;"><img src="{fig_uri}/{live_name}" alt="Tampilan Dashboard Vercel"></div>
       <div class="card" style="flex:1;">
         <strong style="color:#146294;">Langkah Deployment ke Vercel</strong>
         <ul>
