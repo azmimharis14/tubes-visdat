@@ -646,7 +646,7 @@ display(HTML(js_html))
 | 4 | Google Gemini (`share.gemini.google/MmBu1yACt0wS`) | Validasi Statistik & Pemahaman Kode Presentasi | Memvalidasi alasan pembersihan Playtest/outlier, menjelaskan `options.interaction` / `legend` / bug Proxy `TypeError` Chart.js 4, serta trade-off NaN MA dan risiko ekstrapolasi Poly-3 | Rendah |
 | 5 | Claude | Review Kesesuaian Rubrik & Revisi | Membantu mengaudit kesesuaian proyek terhadap `Final_Project.pdf` dan menyusun daftar revisi `REVISI_UAS_Visdat.md` | Rendah |
 
-**Metode Lampiran Screenshot Prompting:** Dikumpulkan pada **`report/Screenshot_AI_103012300044.pdf`** (opsi **b** pada Bagian 7 panduan `Final_Project.pdf`). Bukti tangkapan layar asli sesi Google Gemini (`https://share.gemini.google/MmBu1yACt0wS`) sudah terlampir; tambahkan screenshot asli sesi Antigravity dan Claude sebelum unggah akhir ke LMS. Ringkasan log prompt tersedia pada `docs/DEKLARASI_AI.md`.
+**Metode Lampiran Screenshot Prompting:** Dikumpulkan pada **`report/Screenshot_AI_103012300044.pdf`** (opsi **b** pada Bagian 7 panduan `Final_Project.pdf`), berisi 6 halaman tangkapan layar resolusi tinggi sesi Google Gemini (`https://share.gemini.google/MmBu1yACt0wS`) dan 1 halaman tangkapan layar asli sesi Claude. Ringkasan log prompt tersedia pada `docs/DEKLARASI_AI.md`.
 
 ---
 

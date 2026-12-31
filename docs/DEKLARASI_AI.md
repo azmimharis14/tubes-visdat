@@ -44,6 +44,6 @@
 ---
 
 ### Lampiran Bukti Screenshot Asli Percakapan AI (Opsi b)
-Sesuai ketentuan **Bagian 7 pada `Final_Project.pdf`** (Opsi **b**), tangkapan layar asli percakapan dilampirkan pada **`report/Screenshot_AI_103012300044.pdf`**:
-- **Sudah terlampir:** 3 bagian lengkap tangkapan layar asli sesi **Google Gemini** (`https://share.gemini.google/MmBu1yACt0wS`) yang tersimpan di `docs/ai_screenshots/` dan dikompilasi ke `report/Screenshot_AI_103012300044.pdf`.
-- **Masih perlu ditambahkan sebelum unggah ke LMS:** tangkapan layar asli sesi **Google Gemini / Antigravity** (saat pengerjaan awal & migrasi Chart.js) dan sesi **Claude** (yang menghasilkan `REVISI_UAS_Visdat.md`), agar setiap platform pada tabel deklarasi memiliki bukti visual masing-masing.
+Sesuai ketentuan **Bagian 7 pada `Final_Project.pdf`** (Opsi **b**), tangkapan layar asli percakapan dilampirkan pada **`report/Screenshot_AI_103012300044.pdf`** (8 halaman resolusi tinggi):
+- **Halaman 2 sampai 7 (Google Gemini, resolusi tinggi 1696×2336 px):** diambil langsung dari tautan berbagi publik resmi `https://share.gemini.google/MmBu1yACt0wS` (validasi pembersihan Playtest/outlier, mekanisme Chart.js 4.4.1 & bug Proxy `TypeError`, serta trade-off NaN Moving Average & risiko ekstrapolasi Poly-3).
+- **Halaman 8 (Claude, resolusi asli 1637×827 px):** tangkapan layar asli percakapan **Claude** (*Revisi dokumen markdown*) yang mengaudit proyek terhadap `Final_Project.pdf` dan menghasilkan `REVISI_UAS_Visdat.md`.
