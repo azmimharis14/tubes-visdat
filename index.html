@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap">
   </noscript>
   <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -79,7 +80,7 @@
             <a href="#plate-trend" class="btn btn-secondary">Buka lab tren</a>
           </div>
           <p class="hero-source mono">
-            FronkonGames Steam Dataset · 240 bulan · 7.305 hari kontinu
+            Chart.js 4.4.1 · FronkonGames Steam Dataset · 240 bulan · 7.305 hari kontinu
           </p>
         </div>
 
@@ -165,7 +166,9 @@
             </div>
 
             <div class="chart-surface">
-              <div id="chart-line" class="chart-host" role="img" aria-label="Grafik garis jumlah rilis game Steam 2006 sampai 2025"></div>
+              <div class="chart-canvas-wrap chart-wrap-line">
+                <canvas id="chart-line" role="img" aria-label="Grafik garis Chart.js jumlah rilis game Steam 2006 sampai 2025"></canvas>
+              </div>
             </div>
 
             <div class="panel-footer-bar">
@@ -249,11 +252,13 @@
                 </div>
               </div>
               <div class="chart-surface">
-                <div id="chart-area" class="chart-host chart-host-tall" role="img" aria-label="Grafik area akumulasi dan komposisi rilis game Steam"></div>
+                <div class="chart-canvas-wrap chart-wrap-area">
+                  <canvas id="chart-area" role="img" aria-label="Grafik area bertumpuk Chart.js akumulasi dan komposisi harga game Steam"></canvas>
+                </div>
               </div>
               <div class="panel-meta-row">
                 <span id="area-note">2006 sampai 2025</span>
-                <span class="mono">Hover untuk rincian tahun</span>
+                <span class="mono">Klik legenda untuk toggle layer</span>
               </div>
             </div>
 
@@ -298,7 +303,9 @@
             </div>
 
             <div class="chart-surface">
-              <div id="chart-multi" class="chart-host chart-host-tall" role="img" aria-label="Perbandingan multi time series genre Steam dengan direct labeling"></div>
+              <div id="multi-canvas-wrap" class="chart-canvas-wrap chart-wrap-multi">
+                <canvas id="chart-multi" role="img" aria-label="Grafik multi-garis Chart.js perbandingan genre Steam dengan direct labeling"></canvas>
+              </div>
               <div id="multi-empty" class="state-panel state-inline" hidden>
                 <h3>Belum ada genre yang dipilih</h3>
                 <p>Aktifkan minimal satu genre pada daftar di atas agar grafik dapat digambar kembali.</p>
@@ -353,18 +360,35 @@
               </div>
             </div>
 
-            <div class="atlas-panel">
-              <div class="panel-toolbar">
-                <div class="segmented" role="group" aria-label="Tipe profil musiman">
-                  <button type="button" class="seg-btn seasonal-tab-btn" data-view="monthly" aria-pressed="true">Jan sampai Des</button>
-                  <button type="button" class="seg-btn seasonal-tab-btn" data-view="dow" aria-pressed="false">Hari mingguan</button>
+            <div class="seasonal-right-stack">
+              <div class="atlas-panel">
+                <div class="panel-toolbar mini-panel-toolbar">
+                  <h3 class="mini-panel-title">Overlay musiman (2021 sampai 2025)</h3>
+                  <span class="mono mini-panel-hint">Klik tahun untuk toggle</span>
+                </div>
+                <div class="chart-surface chart-surface-compact">
+                  <div class="chart-canvas-wrap chart-wrap-overlay">
+                    <canvas id="chart-seasonal-overlay" role="img" aria-label="Grafik garis Chart.js overlay pola musiman bulanan 2021 sampai 2025"></canvas>
+                  </div>
+                </div>
+                <div class="panel-meta-row">
+                  <span>Puncak konsisten pada Oktober dan November</span>
                 </div>
               </div>
-              <div class="chart-surface">
-                <div id="chart-seasonal-profile" class="chart-host chart-host-heat" role="img" aria-label="Grafik profil musiman bulanan atau harian rilis Steam"></div>
-              </div>
-              <div class="panel-meta-row">
-                <span id="seasonal-profile-note">Overlay 2021 sampai 2025: puncak konsisten Oktober dan November</span>
+
+              <div class="atlas-panel">
+                <div class="panel-toolbar mini-panel-toolbar">
+                  <h3 class="mini-panel-title">Rata-rata rilis per hari (2006 sampai 2025)</h3>
+                  <span class="mono mini-panel-hint">Bar Chart</span>
+                </div>
+                <div class="chart-surface chart-surface-compact">
+                  <div class="chart-canvas-wrap chart-wrap-bar">
+                    <canvas id="chart-dow-bar" role="img" aria-label="Grafik batang Chart.js rata-rata rilis game Steam per hari dalam minggu"></canvas>
+                  </div>
+                </div>
+                <div class="panel-meta-row">
+                  <span id="seasonal-dow-note">Memuat perbandingan hari kerja dan akhir pekan</span>
+                </div>
               </div>
             </div>
           </div>
@@ -570,7 +594,7 @@
             Data bersumber dari <a href="https://www.kaggle.com/datasets/fronkongames/steam-games-dataset" target="_blank" rel="noopener noreferrer">Steam Games Dataset oleh FronkonGames (Kaggle)</a> dan mirror resmi <a href="https://huggingface.co/datasets/FronkonGames/steam-games-dataset" target="_blank" rel="noopener noreferrer">Hugging Face</a>. Dari <span id="foot-raw" class="mono">...</span> baris mentah, kami menyaring <span id="foot-pt" class="mono">...</span> entri Playtest ($0 dan 0 ulasan), <span id="foot-pre" class="mono">...</span> entri pra-2006, dan <span id="foot-post" class="mono">...</span> entri parsial 2026 menjadi <span id="foot-clean" class="mono">...</span> game terpublikasi pada 2006 sampai 2025.
           </p>
           <p class="dossier-note">
-            Harga mencerminkan snapshot Steam Store saat pengambilan data. Sebanyak <span id="foot-outliers" class="mono">...</span> entri dengan harga di atas $100 dibatasi saat menghitung rata-rata dan median harga. Deklarasi penggunaan AI beserta log prompt tersedia pada notebook dan berkas <code>DEKLARASI_AI.md</code>.
+            Harga mencerminkan snapshot Steam Store saat pengambilan data. Sebanyak <span id="foot-outliers" class="mono">...</span> entri dengan harga di atas $100 dibatasi saat menghitung rata-rata dan median harga. Visualisasi utama menggunakan <strong>Chart.js 4.4.1</strong> (line, stacked area, multi-line, bar), ditambah modul interaktif SVG (heatmap drilldown, trend lab, genre race).
           </p>
         </div>
 
@@ -587,7 +611,7 @@
 
       <div class="colophon">
         <span>Steam Release Atlas · CAK4XBB3 Visualisasi Data (UAS)</span>
-        <span>Seluruh angka dihitung dari data publik FronkonGames</span>
+        <span>Chart.js 4.4.1 · HTML/CSS/JS · Vercel · Data publik FronkonGames</span>
       </div>
     </div>
   </footer>

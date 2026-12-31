@@ -4,26 +4,26 @@
 <meta charset="utf-8">
 <title>Deklarasi Penggunaan AI: Kelompok Steam Release Atlas</title>
 <style>
-  @page { size: A4 portrait; margin: 16mm; }
-  body { font-family: 'Segoe UI', Calibri, Arial, sans-serif; color: #171C24; font-size: 9.8pt; line-height: 1.5; margin: 0; }
-  .head { border-bottom: 2px solid #171C24; padding-bottom: 8pt; margin-bottom: 14pt; }
-  .kicker { font-family: Consolas, monospace; font-size: 8pt; color: #B83222; font-weight: 700; }
-  h1 { font-family: Georgia, serif; font-size: 18pt; margin: 3pt 0 2pt; }
-  h2 { font-family: Georgia, serif; font-size: 12.5pt; color: #1F364D; border-bottom: 1px solid #CFC8B8; padding-bottom: 3pt; margin: 14pt 0 6pt; }
-  blockquote { background: #F6F3EC; border-left: 3px solid #1F364D; margin: 8pt 0 12pt; padding: 8pt 12pt; font-style: italic; }
-  table { width: 100%; border-collapse: collapse; margin: 8pt 0 12pt; font-size: 8.8pt; }
-  th, td { border: 1px solid #CFC8B8; padding: 6pt 7pt; text-align: left; vertical-align: top; }
-  th { background: #F6F3EC; font-weight: 700; }
-  .prompt-card { border: 1px solid #CFC8B8; background: #FAF8F4; padding: 8pt 10pt; margin-bottom: 8pt; font-size: 8.8pt; }
-  .prompt-card strong { color: #1F364D; }
-  code { font-family: Consolas, monospace; font-size: 8.4pt; background: #EFEAE0; padding: 1pt 3pt; }
+  @page { size: A4 portrait; margin: 10mm 12mm; }
+  body { font-family: 'Segoe UI', Calibri, Arial, sans-serif; color: #171F29; font-size: 8.6pt; line-height: 1.36; margin: 0; }
+  .head { border-bottom: 2px solid #146294; padding-bottom: 6pt; margin-bottom: 9pt; }
+  .kicker { font-family: Consolas, monospace; font-size: 7.8pt; color: #146294; font-weight: 700; }
+  h1 { font-size: 16pt; margin: 2pt 0 2pt; }
+  h2 { font-size: 11pt; color: #146294; border-bottom: 1px solid #CAD4DF; padding-bottom: 2pt; margin: 9pt 0 4pt; }
+  blockquote { background: #F1F4F7; border-left: 3px solid #146294; margin: 5pt 0 8pt; padding: 6pt 10pt; font-style: italic; }
+  table { width: 100%; border-collapse: collapse; margin: 5pt 0 8pt; font-size: 8.2pt; }
+  th, td { border: 1px solid #CAD4DF; padding: 4.5pt 6pt; text-align: left; vertical-align: top; }
+  th { background: #F1F4F7; font-weight: 700; }
+  .prompt-card { border: 1px solid #CAD4DF; background: #F8FAFC; padding: 5.5pt 8pt; margin-bottom: 5.5pt; font-size: 8.2pt; }
+  .prompt-card strong { color: #146294; }
+  code { font-family: Consolas, monospace; font-size: 8.2pt; background: #E6EDF3; padding: 1pt 3pt; }
 </style>
 </head>
 <body>
   <div class="head">
     <div class="kicker">LEMBAR DEKLARASI PENGGUNAAN ARTIFICIAL INTELLIGENCE (AI)</div>
-    <h1>CAK4XBB3 Visualisasi Data: Tugas Besar UAS</h1>
-    <div style="font-size:9pt;color:#4B5563;">Topik: Analisis Deret Waktu Ekosistem Rilis Game Steam (2006 sampai 2025)</div>
+    <h1>CAK4XBB3 Visualisasi Data: Proyek Akhir</h1>
+    <div style="font-size:9pt;color:#3F4F5E;">Topik: Steam Release Atlas, Dua Dekade Rilis Game Steam (2006 sampai 2025)</div>
   </div>
 
   <h2>Pernyataan Orisinalitas dan Tanggung Jawab</h2>
@@ -33,30 +33,28 @@
 
   <h2>Tabel Rincian Penggunaan AI Generatif</h2>
   <table>
-    <tr><th style="width:5%;">No</th><th style="width:20%;">Nama Tools AI</th><th style="width:23%;">Bagian yang Dibantu</th><th>Bentuk Bantuan / Tujuan Prompt</th><th style="width:14%;">Tingkat Ketergantungan</th></tr>
-    <tr><td>1</td><td>Google Gemini / Antigravity</td><td>Eksplorasi &amp; Preprocessing Data</td><td>Membantu menulis skrip Python pembersihan <code>steam_games.parquet</code> (124.146 entri), identifikasi 8.135 entri Playtest, pembatasan 309 outlier harga &gt;$100, serta agregasi CSV/JSON harian, bulanan, dan tahunan.</td><td>Sedang</td></tr>
-    <tr><td>2</td><td>Google Gemini / Antigravity</td><td>Visualisasi Matplotlib, Seaborn, Plotly &amp; Web Vercel</td><td>Membantu merancang sintaks direct labeling tanpa tumpang tindih, zona NaN <code>axvspan</code>, perbandingan <code>numpy.polyfit</code>, animasi <code>FuncAnimation</code>, dan antarmuka web statis HTML/CSS/SVG siap deploy ke Vercel.</td><td>Sedang</td></tr>
-    <tr><td>3</td><td>Google Gemini / Antigravity</td><td>Laporan, Slide &amp; Audit Rubrik</td><td>Membantu penataan laporan PDF 5 halaman, slide PPTX 10 slide, naskah presentasi, dan pengujian kesesuaian rubrik serta aksesibilitas antislop.</td><td>Rendah</td></tr>
+    <tr><th style="width:5%;">No</th><th style="width:21%;">Nama Tools AI</th><th style="width:22%;">Bagian yang Dibantu</th><th>Bentuk Bantuan / Tujuan Prompt</th><th style="width:15%;">Tingkat Ketergantungan</th></tr>
+    <tr><td>1</td><td>Google Gemini</td><td>Eksplorasi &amp; Preprocessing Data</td><td>Membantu menulis skrip Python pembersihan <code>steam_games.parquet</code> (124.146 entri), identifikasi 8.135 entri Playtest, pembatasan 309 outlier harga &gt;$100, serta agregasi CSV/JSON.</td><td>Sedang</td></tr>
+    <tr><td>2</td><td>Google Gemini</td><td>Visualisasi Matplotlib, Seaborn, Plotly &amp; Animasi</td><td>Membantu merancang sintaks direct labeling tanpa tumpang tindih, zona NaN <code>axvspan</code>, perbandingan <code>numpy.polyfit</code>, dan animasi <code>FuncAnimation</code> di notebook.</td><td>Sedang</td></tr>
+    <tr><td>3</td><td>Google Gemini / Antigravity</td><td>Migrasi Chart.js, QA &amp; Dokumen Akhir</td><td>Membantu memigrasikan 4 chart utama (+ seasonal overlay) ke Chart.js 4.4.1, menjalankan pengujian Chrome CDP, menyusun laporan 5 halaman, slide 8 halaman, dan naskah presentasi live.</td><td>Sedang</td></tr>
+    <tr><td>4</td><td>Claude</td><td>Review Kesesuaian Rubrik &amp; Revisi</td><td>Membantu mengaudit kesesuaian proyek terhadap <code>Final_Project.pdf</code> dan menyusun daftar perbaikan <code>REVISI_UAS_Visdat.md</code>.</td><td>Rendah</td></tr>
   </table>
 
-  <h2>Log Ringkas Prompting yang Dipakai</h2>
+  <h2>Ringkasan Log Prompting</h2>
   <div class="prompt-card">
-    <strong>Sesi 1: Analisis Ketentuan Tugas &amp; Pengambilan Dataset Steam</strong><br>
-    <em>Prompt:</em> Meminta pembacaan <code>Midterm Project.pdf</code>, penggunaan dataset <code>fronkongames/steam-games-dataset</code>, serta penambahan fitur animasi dan interaktif sesuai permintaan dosen UAS.<br>
-    <em>Respons AI:</em> Merangkum seluruh syarat 4 halaman PDF, mengunduh mirror resmi FronkonGames dari Hugging Face (karena Kaggle mengembalikan HTTP 404 tanpa login), dan mengaudit 124.146 baris data.
+    <strong>Sesi 1: Eksplorasi Dataset Steam &amp; Prototipe Awal (Google Gemini / Antigravity)</strong><br>
+    Memproses dataset <code>fronkongames/steam-games-dataset</code> dari mirror resmi Hugging Face, membersihkan 8.135 Playtest, membangun notebook analisis, dan menyiapkan versi awal web visualisasi.
   </div>
   <div class="prompt-card">
-    <strong>Sesi 2: Web Interaktif Siap Deploy Vercel &amp; Penerapan Antislop</strong><br>
-    <em>Prompt:</em> Menetapkan deployment Vercel, mencantumkan nama dan NIM 4 anggota kelompok, serta menerapkan skill antislop pada pembuatan antarmuka web.<br>
-    <em>Respons AI:</em> Merancang <code>DESIGN.md</code>, memeriksa rasio kontras WCAG AA di kedua tema, lalu membangun aplikasi web statis modular dengan enam plate visualisasi interaktif beranimasi.
+    <strong>Sesi 2: Audit Revisi Terhadap Final_Project.pdf (Claude)</strong><br>
+    Memeriksa kesesuaian berkas proyek terhadap acuan resmi <code>Final_Project.pdf</code>: penggunaan Chart.js, deployment Vercel, batas 8 slide, screenshot dashboard di laporan, README, dan deklarasi AI.
   </div>
   <div class="prompt-card">
-    <strong>Sesi 3: Notebook Runnable, Audit Visual &amp; Dokumen Akhir</strong><br>
-    <em>Prompt:</em> Lanjutkan penyelesaian notebook, laporan, slide presentasi, dan verifikasi penuh seluruh hasil agar memenuhi semua ketentuan UAS.<br>
-    <em>Respons AI:</em> Mengeksekusi notebook <code>.ipynb</code> end-to-end tanpa error, memperbaiki overlap label pada grafik musiman/MA serta bug <code>text.parse_math</code> pada Matplotlib, lalu membangun PDF laporan, slide, dan verifikasi Chrome CDP.
+    <strong>Sesi 3: Eksekusi Revisi Chart.js &amp; Regenerasi Deliverable (Google Gemini / Antigravity)</strong><br>
+    Memigrasikan chart utama ke Chart.js 4.4.1 via CDN, memperbaiki bug Proxy pada plugin direct label, mengambil ulang screenshot dashboard via Chrome CDP, serta membangun ulang laporan 5 halaman, slide 8 halaman, dan README.
   </div>
 
-  <h2>Metode Lampiran Bukti Screenshot Prompting</h2>
-  <p>Sesuai Bagian 6 pada <code>Midterm Project.pdf</code> (Opsi <strong>b</strong>), tangkapan layar asli percakapan AI disimpan terpisah dengan nama berkas <code>Screenshot_AI_103012300044.pdf</code> (atau kumpulan gambar <code>Screenshot_AI_103012300044.png</code>) dan dikumpulkan bersama berkas <code>docs/DEKLARASI_AI.md</code>. Pastikan tangkapan layar menampilkan nama platform AI, prompt yang diajukan, dan respons yang diberikan.</p>
+  <h2>Metode Lampiran Bukti Screenshot Asli Percakapan AI</h2>
+  <p>Sesuai ketentuan <strong>Bagian 7 pada <code>Final_Project.pdf</code></strong> (Opsi <strong>b</strong>), tangkapan layar asli percakapan dari <strong>Google Gemini / Antigravity</strong> dan <strong>Claude</strong> disimpan terpisah dalam berkas <code>Screenshot_AI_103012300044.pdf</code> (atau kumpulan gambar <code>Screenshot_AI_103012300044_*.png</code>) dan dikumpulkan bersama berkas <code>docs/DEKLARASI_AI.md</code>. Screenshot wajib menampilkan nama platform AI, prompt pengguna, dan respons AI.</p>
 </body>
 </html>

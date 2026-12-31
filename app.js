@@ -76,12 +76,21 @@ const state = {
   notable: [],
   line: { gran: 'monthly', cursor: 240, playing: false, speed: 1, rafId: null, lastTick: 0, acc: 0 },
   area: { mode: 'price', scale: 'abs' },
-  multi: { metric: 'count', activeGenres: ['Indie', 'Casual', 'Action', 'Adventure', 'Simulation'], focusGenre: null },
-  seasonal: { scaleMode: 'sqrt', view: 'monthly', highlightYear: null, sweeping: false, sweepTimer: null },
+  multi: { metric: 'count', activeGenres: ['Indie', 'Casual', 'Action', 'Adventure', 'Simulation'], focusGenre: null, isCompact: false },
+  seasonal: { scaleMode: 'sqrt', highlightYear: null, sweeping: false, sweepTimer: null },
   trend: { freq: 'monthly', w1: 3, w2: 12, fit: 'poly3' },
   race: { mode: 'cumulative', year: 2025, playing: false, timerId: null },
   explorer: { search: '', genre: '' },
-  lastTriggerEl: null
+  lastTriggerEl: null,
+  kpiAnimated: false
+};
+
+const charts = {
+  line: null,
+  area: null,
+  multi: null,
+  seasonalOverlay: null,
+  dowBar: null
 };
 
 const prefersReducedMotion = () =>
@@ -103,6 +112,31 @@ function cssVar(name) {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 }
 
+function hexToRgb(hex) {
+  const h = hex.replace('#', '');
+  if (h.length === 3) {
+    return [parseInt(h[0] + h[0], 16), parseInt(h[1] + h[1], 16), parseInt(h[2] + h[2], 16)];
+  }
+  return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+}
+
+function colorAlpha(color, alpha) {
+  if (!color) return `rgba(102, 192, 244, ${alpha})`;
+  if (color.startsWith('#')) {
+    const [r, g, b] = hexToRgb(color);
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  }
+  const m = color.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+  if (m) return `rgba(${m[1]}, ${m[2]}, ${m[3]}, ${alpha})`;
+  return color;
+}
+
+function lerpColor(c1, c2, t) {
+  const a = hexToRgb(c1);
+  const b = hexToRgb(c2);
+  return `rgb(${Math.round(a[0] + (b[0] - a[0]) * t)}, ${Math.round(a[1] + (b[1] - a[1]) * t)}, ${Math.round(a[2] + (b[2] - a[2]) * t)})`;
+}
+
 function genreColor(name) {
   return (GENRE_COLORS[state.theme] && GENRE_COLORS[state.theme][name]) || cssVar('--core-slate');
 }
@@ -116,7 +150,6 @@ function escapeHtml(s) {
     .replaceAll("'", '&#39;');
 }
 
-// Fallback URL stays blank and hides broken image cleanly
 function thumbMarkup(imgUrl, altName, cls = 'game-thumb', lazy = true) {
   if (!imgUrl) return '';
   const safeUrl = escapeHtml(imgUrl);
@@ -125,7 +158,73 @@ function thumbMarkup(imgUrl, altName, cls = 'game-thumb', lazy = true) {
   return `<img class="${cls}" src="${safeUrl}" alt="${safeAlt}" width="64" height="30" ${loadAttr} decoding="async" onerror="this.hidden=true">`;
 }
 
-// Tooltip helpers
+function destroyChart(key) {
+  if (charts[key]) {
+    charts[key].destroy();
+    charts[key] = null;
+  }
+}
+
+function chartTheme() {
+  return {
+    text: cssVar('--text'),
+    text2: cssVar('--text-2'),
+    text3: cssVar('--text-3'),
+    card: cssVar('--card'),
+    raised: cssVar('--raised'),
+    headerBg: cssVar('--header-bg'),
+    hairline: cssVar('--hairline'),
+    hairlineStrong: cssVar('--hairline-strong'),
+    accent: cssVar('--accent'),
+    slate: cssVar('--core-slate'),
+    teal: cssVar('--core-teal'),
+    ochre: cssVar('--core-ochre'),
+    ash: cssVar('--core-ash'),
+    positive: cssVar('--positive'),
+    peak: cssVar('--peak'),
+    fontBody: cssVar('--font-body') || "'Instrument Sans', 'Segoe UI', Arial, sans-serif",
+    fontMono: cssVar('--font-mono') || "'IBM Plex Mono', Consolas, monospace"
+  };
+}
+
+function chartTooltipConfig(t, callbacks = {}) {
+  return {
+    enabled: true,
+    backgroundColor: t.headerBg,
+    titleColor: t.accent,
+    bodyColor: t.text,
+    borderColor: t.hairlineStrong,
+    borderWidth: 1,
+    padding: 10,
+    cornerRadius: 6,
+    boxPadding: 5,
+    usePointStyle: true,
+    titleFont: { family: t.fontMono, size: 12, weight: '500' },
+    bodyFont: { family: t.fontMono, size: 11.5 },
+    callbacks
+  };
+}
+
+function entranceAnim(duration = 560) {
+  return prefersReducedMotion() ? false : { duration, easing: 'easeOutQuart' };
+}
+
+function resolveLabelCollisions(items, minGap, yMin, yMax) {
+  const sorted = [...items].sort((a, b) => a.targetY - b.targetY);
+  sorted.forEach((it) => { it.y = Math.max(yMin, Math.min(yMax, it.targetY)); });
+  for (let i = 1; i < sorted.length; i++) {
+    if (sorted[i].y - sorted[i - 1].y < minGap) sorted[i].y = sorted[i - 1].y + minGap;
+  }
+  if (sorted.length && sorted[sorted.length - 1].y > yMax) {
+    sorted[sorted.length - 1].y = yMax;
+    for (let i = sorted.length - 2; i >= 0; i--) {
+      if (sorted[i + 1].y - sorted[i].y < minGap) sorted[i].y = sorted[i + 1].y - minGap;
+    }
+  }
+  return sorted;
+}
+
+// Tooltip helpers for SVG bonus modules (Heatmap, Trend Lab, Genre Race)
 const tooltipEl = () => document.getElementById('chart-tooltip');
 
 function showTooltip(evt, title, rows) {
@@ -161,7 +260,7 @@ function hideTooltip() {
   tip.setAttribute('aria-hidden', 'true');
 }
 
-// Real-time OLS helpers
+// Real-time OLS helpers for Trend Lab
 function solveLinearSystem(A, b) {
   const n = A.length;
   const M = A.map((row, i) => [...row, b[i]]);
@@ -260,17 +359,6 @@ function formatSci(val) {
   return val.toFixed(Math.abs(val) < 1 ? 4 : Math.abs(val) < 10 ? 3 : 2);
 }
 
-function hexToRgb(hex) {
-  const h = hex.replace('#', '');
-  return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
-}
-
-function lerpColor(c1, c2, t) {
-  const a = hexToRgb(c1);
-  const b = hexToRgb(c2);
-  return `rgb(${Math.round(a[0] + (b[0] - a[0]) * t)}, ${Math.round(a[1] + (b[1] - a[1]) * t)}, ${Math.round(a[2] + (b[2] - a[2]) * t)})`;
-}
-
 function heatColor(ratio) {
   const stops =
     state.theme === 'dark'
@@ -300,9 +388,26 @@ function applyTheme(theme) {
   try {
     localStorage.setItem('sra-theme-v2', theme);
   } catch {
-    // Ignore storage restriction.
+    // Storage may be blocked in restricted browser contexts.
   }
-  if (state.summary) renderAll();
+  if (state.summary && window.Chart) renderAll();
+}
+
+function animateValue(el, target, formatFn, duration = 820) {
+  if (!el) return;
+  if (prefersReducedMotion()) {
+    el.textContent = formatFn(target);
+    return;
+  }
+  const start = performance.now();
+  const step = (now) => {
+    const t = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = formatFn(target * eased);
+    if (t < 1) requestAnimationFrame(step);
+    else el.textContent = formatFn(target);
+  };
+  requestAnimationFrame(step);
 }
 
 // Hero Library Showcase: real 240-month horizon + 4 real Steam store capsules
@@ -418,113 +523,182 @@ function renderHeroCapsules() {
   });
 }
 
-// 01: Line Plot + Playback
+// Chart 1 (Chart.js): Line Chart with timeline scrubber and milestone lines
 function getLineSeries() {
   if (state.line.gran === 'yearly') return state.summary.yearly.map((d) => ({ key: String(d.year), year: d.year, val: d.releases, cum: d.cumulative }));
   if (state.line.gran === 'quarterly') return state.summary.quarterly.map((d) => ({ key: d.yq, year: d.year, val: d.releases, cum: d.cumulative }));
   return state.summary.monthly.map((d) => ({ key: d.ym, year: d.year, val: d.releases, cum: d.cumulative }));
 }
 
-function renderLineChart() {
-  const host = document.getElementById('chart-line');
-  if (!host || !state.summary) return;
+const lineMilestonePlugin = {
+  id: 'lineMilestonePlugin',
+  afterDatasetsDraw(chart) {
+    const opts = chart.options.plugins.lineMilestonePlugin;
+    if (!opts || !opts.series || !opts.series.length) return;
+    const { ctx, chartArea, scales: { x } } = chart;
+    const { series, cursor, gran, t } = opts;
+    ctx.save();
+    MILESTONES.forEach((ms) => {
+      const keyField = gran === 'yearly' ? String(ms.year) : gran === 'quarterly' ? ms.yq : ms.ym;
+      const idx = series.findIndex((d) => d.key === keyField);
+      if (idx < 0 || idx >= cursor) return;
+      const mx = x.getPixelForValue(idx);
+      ctx.beginPath();
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = ms.year === 2025 ? colorAlpha(t.peak, 0.72) : t.hairlineStrong;
+      ctx.lineWidth = 1;
+      ctx.moveTo(mx, chartArea.top);
+      ctx.lineTo(mx, chartArea.bottom);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const alignRight = idx > series.length * 0.76;
+      ctx.font = `500 11px ${t.fontBody}`;
+      ctx.fillStyle = ms.year === 2025 ? t.peak : t.text2;
+      ctx.textAlign = alignRight ? 'right' : 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText(ms.label, alignRight ? mx - 6 : mx + 6, chartArea.top + 4);
+    });
+    ctx.restore();
+  }
+};
+
+function renderLineChart(skipAnim = false) {
+  const canvas = document.getElementById('chart-line');
+  if (!canvas || !state.summary || !window.Chart) return;
   const series = getLineSeries();
   const n = series.length;
   const cursor = Math.max(1, Math.min(n, state.line.cursor));
+  const head = series[cursor - 1];
+  const t = chartTheme();
 
-  const W = 980;
-  const H = 336;
-  const m = { top: 28, right: 24, bottom: 38, left: 60 };
-  const pw = W - m.left - m.right;
-  const ph = H - m.top - m.bottom;
+  const activeData = series.map((d, i) => (i < cursor ? d.val : null));
+  const ghostData = series.map((d) => d.val);
+  const pointRadii = series.map((_, i) => (i === cursor - 1 ? 5.2 : state.line.gran === 'yearly' && i < cursor ? 3 : 0));
+  const pointColors = series.map((_, i) => (i === cursor - 1 ? t.peak : t.slate));
 
-  const yMax = niceMax(Math.max(...series.map((d) => d.val)));
-  const xPos = (i) => m.left + (n > 1 ? (i / (n - 1)) * pw : pw / 2);
-  const yPos = (v) => m.top + ph - (v / yMax) * ph;
-
-  host.innerHTML = '';
-  const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' }, host);
-
-  for (let t = 0; t <= 4; t++) {
-    const val = (yMax / 4) * t;
-    const y = yPos(val);
-    svgEl('line', { x1: m.left, y1: y, x2: W - m.right, y2: y, class: t === 0 ? 'axis-baseline' : 'grid-line' }, svg);
-    const lbl = svgEl('text', { x: m.left - 10, y: y + 4, 'text-anchor': 'end', class: 'axis-text' }, svg);
-    lbl.textContent = nf(val);
-  }
-
+  const yMax = niceMax(Math.max(...ghostData));
   const yearsStep = state.line.gran === 'yearly' ? 1 : 2;
-  series.forEach((d, i) => {
-    const isStart = state.line.gran === 'yearly' || (state.line.gran === 'quarterly' && d.key.endsWith('Q1')) || (state.line.gran === 'monthly' && d.key.endsWith('-01'));
-    if (isStart && (d.year - 2006) % yearsStep === 0) {
-      const lbl = svgEl('text', { x: xPos(i), y: H - 14, 'text-anchor': 'middle', class: 'axis-text' }, svg);
-      lbl.textContent = String(d.year);
-    }
-  });
 
-  const ghostPath = series.map((d, i) => `${i === 0 ? 'M' : 'L'}${xPos(i).toFixed(1)},${yPos(d.val).toFixed(1)}`).join(' ');
-  svgEl('path', { d: ghostPath, fill: 'none', stroke: cssVar('--hairline-strong'), 'stroke-width': 1 }, svg);
+  const updateMeta = () => {
+    const scrubber = document.getElementById('line-scrubber');
+    scrubber.max = String(n);
+    scrubber.value = String(cursor);
+    document.getElementById('line-scrubber-readout').textContent = `${head.key} · ${nf(head.val)} rilis`;
+    document.getElementById('line-source-note').textContent = `n = ${n} · kumulatif ${nf(head.cum)}`;
+    document.querySelectorAll('.chapter-btn').forEach((btn) => btn.classList.toggle('is-active', Number(btn.dataset.year) === head.year));
+  };
 
-  MILESTONES.forEach((ms) => {
-    const keyField = state.line.gran === 'yearly' ? String(ms.year) : state.line.gran === 'quarterly' ? ms.yq : ms.ym;
-    const idx = series.findIndex((d) => d.key === keyField);
-    if (idx < 0 || idx >= cursor) return;
-    const mx = xPos(idx);
-    svgEl('line', { x1: mx, y1: m.top, x2: mx, y2: m.top + ph, class: 'annotation-line' }, svg);
-    const labelAnchor = idx > n * 0.78 ? 'end' : 'start';
-    const labelX = idx > n * 0.78 ? mx - 6 : mx + 6;
-    const txt = svgEl('text', { x: labelX, y: m.top + 12, 'text-anchor': labelAnchor, class: 'annotation-label', fill: ms.year === 2025 ? cssVar('--peak') : cssVar('--text-2') }, svg);
-    txt.textContent = ms.label;
-  });
-
-  const active = series.slice(0, cursor);
-  const lineD = active.map((d, i) => `${i === 0 ? 'M' : 'L'}${xPos(i).toFixed(1)},${yPos(d.val).toFixed(1)}`).join(' ');
-  const areaD = `${lineD} L${xPos(cursor - 1).toFixed(1)},${(m.top + ph).toFixed(1)} L${xPos(0).toFixed(1)},${(m.top + ph).toFixed(1)} Z`;
-
-  svgEl('path', { d: areaD, fill: cssVar('--core-slate'), 'fill-opacity': state.theme === 'dark' ? '0.16' : '0.1' }, svg);
-  svgEl('path', { d: lineD, fill: 'none', stroke: cssVar('--core-slate'), 'stroke-width': state.line.gran === 'yearly' ? 2.6 : 2, 'stroke-linejoin': 'round' }, svg);
-
-  if (state.line.gran === 'yearly') {
-    active.forEach((d, i) => {
-      svgEl('circle', { cx: xPos(i), cy: yPos(d.val), r: 3.2, fill: cssVar('--core-slate'), stroke: cssVar('--card'), 'stroke-width': 1.5 }, svg);
-    });
+  if (charts.line && skipAnim) {
+    charts.line.data.labels = series.map((d) => d.key);
+    charts.line.data.datasets[0].data = activeData;
+    charts.line.data.datasets[0].pointRadius = pointRadii;
+    charts.line.data.datasets[0].pointBackgroundColor = pointColors;
+    charts.line.data.datasets[1].data = ghostData;
+    charts.line.options.plugins.lineMilestonePlugin = { series, cursor, gran: state.line.gran, t };
+    charts.line.update('none');
+    updateMeta();
+    return;
   }
 
-  const head = active[active.length - 1];
-  svgEl('circle', { cx: xPos(cursor - 1), cy: yPos(head.val), r: 5, fill: cssVar('--peak'), stroke: cssVar('--card'), 'stroke-width': 2 }, svg);
-
-  const hoverLine = svgEl('line', { x1: 0, y1: m.top, x2: 0, y2: m.top + ph, stroke: cssVar('--text-3'), 'stroke-width': 1, 'stroke-dasharray': '3 3', opacity: 0 }, svg);
-  const hoverDot = svgEl('circle', { cx: 0, cy: 0, r: 4.2, fill: cssVar('--peak'), stroke: cssVar('--card'), 'stroke-width': 2, opacity: 0 }, svg);
-  const hit = svgEl('rect', { x: m.left, y: m.top, width: pw, height: ph, fill: 'transparent', style: 'cursor: crosshair' }, svg);
-
-  const onMove = (evt) => {
-    const pt = svg.createSVGPoint();
-    pt.x = evt.clientX;
-    pt.y = evt.clientY;
-    const ctm = svg.getScreenCTM();
-    if (!ctm) return;
-    const loc = pt.matrixTransform(ctm.inverse());
-    const idx = Math.round(Math.max(0, Math.min(1, (loc.x - m.left) / pw)) * (n - 1));
-    const d = series[idx];
-    hoverLine.setAttribute('x1', xPos(idx));
-    hoverLine.setAttribute('x2', xPos(idx));
-    hoverLine.setAttribute('opacity', 1);
-    hoverDot.setAttribute('cx', xPos(idx));
-    hoverDot.setAttribute('cy', yPos(d.val));
-    hoverDot.setAttribute('opacity', 1);
-    showTooltip(evt, d.key, [['Rilis baru', `${nf(d.val)} game`], ['Kumulatif', `${nf(d.cum)} game`]]);
-    document.getElementById('line-live-summary').textContent = `${d.key}: ${nf(d.val)} rilis (kumulatif ${nf(d.cum)})`;
-  };
-  hit.addEventListener('pointermove', onMove);
-  hit.addEventListener('pointerdown', onMove);
-  hit.addEventListener('pointerleave', () => { hoverLine.setAttribute('opacity', 0); hoverDot.setAttribute('opacity', 0); hideTooltip(); });
-
-  const scrubber = document.getElementById('line-scrubber');
-  scrubber.max = String(n);
-  scrubber.value = String(cursor);
-  document.getElementById('line-scrubber-readout').textContent = `${head.key} · ${nf(head.val)} rilis`;
-  document.getElementById('line-source-note').textContent = `n = ${n} · kumulatif ${nf(head.cum)}`;
-  document.querySelectorAll('.chapter-btn').forEach((btn) => btn.classList.toggle('is-active', Number(btn.dataset.year) === head.year));
+  destroyChart('line');
+  charts.line = new Chart(canvas, {
+    type: 'line',
+    data: {
+      labels: series.map((d) => d.key),
+      datasets: [
+        {
+          label: 'Rilis aktif',
+          data: activeData,
+          borderColor: t.slate,
+          backgroundColor: colorAlpha(t.slate, state.theme === 'dark' ? 0.16 : 0.11),
+          borderWidth: state.line.gran === 'yearly' ? 2.5 : 2,
+          fill: 'origin',
+          tension: 0.14,
+          spanGaps: false,
+          pointRadius: pointRadii,
+          pointHoverRadius: 5.5,
+          pointBackgroundColor: pointColors,
+          pointBorderColor: t.card,
+          pointBorderWidth: 1.5
+        },
+        {
+          label: 'Referensi penuh',
+          data: ghostData,
+          borderColor: t.hairlineStrong,
+          backgroundColor: 'transparent',
+          borderWidth: 1,
+          fill: false,
+          tension: 0.14,
+          pointRadius: 0,
+          pointHoverRadius: 0
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: skipAnim ? false : entranceAnim(580),
+      interaction: { mode: 'index', intersect: false },
+      layout: { padding: { top: 8, right: 10, left: 0, bottom: 0 } },
+      onHover(_, elements) {
+        if (!elements || !elements.length) return;
+        const idx = elements[0].index;
+        const d = series[idx];
+        if (!d) return;
+        const el = document.getElementById('line-live-summary');
+        if (el) el.textContent = `${d.key}: ${nf(d.val)} rilis (kumulatif ${nf(d.cum)})`;
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: chartTooltipConfig(t, {
+          title(items) {
+            return items.length ? series[items[0].dataIndex].key : '';
+          },
+          label(ctx) {
+            if (ctx.datasetIndex === 1) return null;
+            const d = series[ctx.dataIndex];
+            return [`Rilis baru: ${nf(d.val)} game`, `Kumulatif: ${nf(d.cum)} game`];
+          }
+        }),
+        lineMilestonePlugin: { series, cursor, gran: state.line.gran, t }
+      },
+      scales: {
+        x: {
+          grid: { display: false },
+          border: { color: t.hairlineStrong },
+          ticks: {
+            color: t.text3,
+            maxRotation: 0,
+            autoSkip: false,
+            font: { family: t.fontMono, size: 11 },
+            callback(val, idx) {
+              const d = series[idx];
+              if (!d) return '';
+              const isStart = state.line.gran === 'yearly'
+                || (state.line.gran === 'quarterly' && d.key.endsWith('Q1'))
+                || (state.line.gran === 'monthly' && d.key.endsWith('-01'));
+              return isStart && (d.year - 2006) % yearsStep === 0 ? String(d.year) : '';
+            }
+          }
+        },
+        y: {
+          beginAtZero: true,
+          suggestedMax: yMax,
+          grid: { color: t.hairline },
+          border: { display: false },
+          ticks: {
+            color: t.text3,
+            maxTicksLimit: 5,
+            font: { family: t.fontMono, size: 11 },
+            callback: (v) => nf(v)
+          }
+        }
+      }
+    },
+    plugins: [lineMilestonePlugin]
+  });
+  updateMeta();
 }
 
 function setLinePlayUI(playing) {
@@ -550,7 +724,7 @@ function startLineAnimation() {
   const series = getLineSeries();
   if (prefersReducedMotion()) {
     state.line.cursor = series.length;
-    renderLineChart();
+    renderLineChart(true);
     document.getElementById('line-live-summary').textContent = 'Mode kurangi gerakan aktif: seluruh garis ditampilkan';
     return;
   }
@@ -570,7 +744,7 @@ function startLineAnimation() {
     if (step >= 1) {
       state.line.acc -= step * baseMs;
       state.line.cursor = Math.min(series.length, state.line.cursor + step);
-      renderLineChart();
+      renderLineChart(true);
       if (state.line.cursor >= series.length) {
         stopLineAnimation();
         return;
@@ -581,10 +755,10 @@ function startLineAnimation() {
   state.line.rafId = requestAnimationFrame(tick);
 }
 
-// 02: Stacked Area Plot
+// Chart 2 (Chart.js): Stacked Area Chart with built-in legend toggle
 function renderAreaChart() {
-  const host = document.getElementById('chart-area');
-  if (!host || !state.summary) return;
+  const canvas = document.getElementById('chart-area');
+  if (!canvas || !state.summary || !window.Chart) return;
   const cfg = AREA_CONFIGS[state.area.mode];
   const scaleSelect = document.getElementById('area-scale');
   const isPct = state.area.mode === 'price' && state.area.scale === 'pct';
@@ -592,105 +766,92 @@ function renderAreaChart() {
   if (state.area.mode !== 'price') scaleSelect.value = 'abs';
 
   const data = state.summary.yearly;
-  const n = data.length;
-  const W = 740;
-  const H = 356;
-  const m = { top: 20, right: 20, bottom: 38, left: 62 };
-  const pw = W - m.left - m.right;
-  const ph = H - m.top - m.bottom;
+  const t = chartTheme();
+  const isStacked = state.area.mode === 'price';
 
-  const stackSeries = cfg.keys.map((key, kIdx) => ({ key, label: cfg.labels[kIdx], color: cssVar(cfg.colorVars[kIdx]), y0: [], y1: [], raw: [] }));
-  let maxTotal = 0;
+  const datasets = cfg.keys.map((key, idx) => {
+    const col = cssVar(cfg.colorVars[idx]);
+    return {
+      label: cfg.labels[idx],
+      data: data.map((d) => (isPct ? Number(((d[key] / (d.releases || 1)) * 100).toFixed(2)) : d[key])),
+      borderColor: state.area.mode === 'price' ? t.card : col,
+      backgroundColor: colorAlpha(col, state.area.mode === 'price' ? 0.84 : state.area.mode === 'cumulative' ? 0.2 : 0.14),
+      borderWidth: state.area.mode === 'price' ? 1 : 2.1,
+      fill: state.area.mode === 'price' ? (idx === 0 ? 'origin' : '-1') : 'origin',
+      tension: 0.22,
+      pointRadius: 2.2,
+      pointHoverRadius: 5,
+      pointBackgroundColor: col,
+      pointBorderColor: t.card,
+      pointBorderWidth: 1,
+      stack: isStacked ? 'price-stack' : undefined
+    };
+  });
 
-  data.forEach((d) => {
-    if (state.area.mode === 'price') {
-      const total = d.releases || 1;
-      let acc = 0;
-      stackSeries.forEach((s) => {
-        const raw = d[s.key];
-        const v = isPct ? (raw / total) * 100 : raw;
-        s.y0.push(acc);
-        acc += v;
-        s.y1.push(acc);
-        s.raw.push(raw);
-      });
-      if (acc > maxTotal) maxTotal = acc;
-    } else if (state.area.mode === 'cumulative') {
-      stackSeries[0].y0.push(0);
-      stackSeries[0].y1.push(d.cumulative);
-      stackSeries[0].raw.push(d.cumulative);
-      if (d.cumulative > maxTotal) maxTotal = d.cumulative;
-    } else {
-      stackSeries.forEach((s) => {
-        const v = d[s.key];
-        s.y0.push(0);
-        s.y1.push(v);
-        s.raw.push(v);
-        if (v > maxTotal) maxTotal = v;
-      });
+  destroyChart('area');
+  charts.area = new Chart(canvas, {
+    type: 'line',
+    data: {
+      labels: data.map((d) => String(d.year)),
+      datasets
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: entranceAnim(520),
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: {
+          display: true,
+          position: 'top',
+          align: 'start',
+          labels: {
+            color: t.text2,
+            boxWidth: 11,
+            boxHeight: 11,
+            usePointStyle: true,
+            pointStyle: 'rectRounded',
+            padding: 14,
+            font: { family: t.fontBody, size: 12 }
+          }
+        },
+        tooltip: chartTooltipConfig(t, {
+          label(ctx) {
+            const key = cfg.keys[ctx.datasetIndex];
+            const raw = data[ctx.dataIndex][key];
+            if (isPct) return `${ctx.dataset.label}: ${nDec(ctx.parsed.y, 1)}% (${nf(raw)} game)`;
+            return `${ctx.dataset.label}: ${nf(raw)} game`;
+          }
+        })
+      },
+      scales: {
+        x: {
+          grid: { display: false },
+          border: { color: t.hairlineStrong },
+          ticks: {
+            color: t.text3,
+            maxRotation: 0,
+            font: { family: t.fontMono, size: 11 }
+          }
+        },
+        y: {
+          stacked: isStacked,
+          beginAtZero: true,
+          max: isPct ? 100 : undefined,
+          grid: { color: t.hairline },
+          border: { display: false },
+          ticks: {
+            color: t.text3,
+            maxTicksLimit: 5,
+            font: { family: t.fontMono, size: 11 },
+            callback: (v) => (isPct ? `${Math.round(v)}%` : nf(v))
+          }
+        }
+      }
     }
   });
 
-  const yMax = isPct ? 100 : niceMax(maxTotal);
-  const xPos = (i) => m.left + (i / (n - 1)) * pw;
-  const yPos = (v) => m.top + ph - (v / yMax) * ph;
-
-  host.innerHTML = '';
-  const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' }, host);
-
-  for (let t = 0; t <= 4; t++) {
-    const val = (yMax / 4) * t;
-    const y = yPos(val);
-    svgEl('line', { x1: m.left, y1: y, x2: W - m.right, y2: y, class: t === 0 ? 'axis-baseline' : 'grid-line' }, svg);
-    const lbl = svgEl('text', { x: m.left - 10, y: y + 4, 'text-anchor': 'end', class: 'axis-text' }, svg);
-    lbl.textContent = isPct ? `${Math.round(val)}%` : nf(val);
-  }
-
-  data.forEach((d, i) => {
-    if (d.year % 2 === 0 || i === n - 1) {
-      const lbl = svgEl('text', { x: xPos(i), y: H - 14, 'text-anchor': 'middle', class: 'axis-text' }, svg);
-      lbl.textContent = String(d.year);
-    }
-  });
-
-  stackSeries.forEach((s) => {
-    const topPts = s.y1.map((v, i) => `${i === 0 ? 'M' : 'L'}${xPos(i).toFixed(1)},${yPos(v).toFixed(1)}`).join(' ');
-    const botPts = [...s.y0].reverse().map((v, i) => `L${xPos(n - 1 - i).toFixed(1)},${yPos(v).toFixed(1)}`).join(' ');
-    const pathEl = svgEl('path', {
-      d: `${topPts} ${botPts} Z`,
-      fill: s.color,
-      'fill-opacity': state.area.mode === 'price' ? 0.8 : state.area.mode === 'cumulative' ? 0.18 : 0.14,
-      stroke: state.area.mode === 'price' ? cssVar('--card') : s.color,
-      'stroke-width': state.area.mode === 'price' ? 1 : 2
-    }, svg);
-    if (!prefersReducedMotion()) {
-      pathEl.style.opacity = '0';
-      pathEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
-    }
-  });
-
-  const hoverLine = svgEl('line', { x1: 0, y1: m.top, x2: 0, y2: m.top + ph, stroke: cssVar('--text-3'), 'stroke-width': 1, 'stroke-dasharray': '3 3', opacity: 0 }, svg);
-  const hit = svgEl('rect', { x: m.left, y: m.top, width: pw, height: ph, fill: 'transparent', style: 'cursor: crosshair' }, svg);
-  const onMove = (evt) => {
-    const pt = svg.createSVGPoint();
-    pt.x = evt.clientX;
-    pt.y = evt.clientY;
-    const ctm = svg.getScreenCTM();
-    if (!ctm) return;
-    const loc = pt.matrixTransform(ctm.inverse());
-    const idx = Math.max(0, Math.min(n - 1, Math.round(((loc.x - m.left) / pw) * (n - 1))));
-    const d = data[idx];
-    hoverLine.setAttribute('x1', xPos(idx));
-    hoverLine.setAttribute('x2', xPos(idx));
-    hoverLine.setAttribute('opacity', 0.9);
-    const rows = stackSeries.map((s) => (isPct ? [s.label, `${((s.raw[idx] / (d.releases || 1)) * 100).toFixed(1)}%`] : [s.label, nf(s.raw[idx])]));
-    showTooltip(evt, String(d.year), rows);
-  };
-  hit.addEventListener('pointermove', onMove);
-  hit.addEventListener('pointerdown', onMove);
-  hit.addEventListener('pointerleave', () => { hoverLine.setAttribute('opacity', 0); hideTooltip(); });
-
-  const last = data[n - 1];
+  const last = data[data.length - 1];
   document.getElementById('area-rail-title').textContent = cfg.title;
   document.getElementById('area-rail-desc').textContent = cfg.desc;
   document.getElementById('area-note').textContent =
@@ -698,16 +859,17 @@ function renderAreaChart() {
 
   const legendHost = document.getElementById('area-rail-legend');
   legendHost.innerHTML = '';
-  stackSeries.forEach((s) => {
+  cfg.keys.forEach((key, idx) => {
+    const col = cssVar(cfg.colorVars[idx]);
     const row = document.createElement('div');
     row.className = 'rail-legend-item';
-    const pct = state.area.mode === 'cumulative' ? '100%' : `${((last[s.key] / last.releases) * 100).toFixed(1)}%`;
-    row.innerHTML = `<span class="swatch-wrap"><span class="swatch" style="background:${s.color}"></span><span>${escapeHtml(s.label)}</span></span><span class="mono">${nf(last[s.key])} · ${pct}</span>`;
+    const pct = state.area.mode === 'cumulative' ? '100%' : `${nDec((last[key] / last.releases) * 100, 1)}%`;
+    row.innerHTML = `<span class="swatch-wrap"><span class="swatch" style="background:${col}"></span><span>${escapeHtml(cfg.labels[idx])}</span></span><span class="mono">${nf(last[key])} · ${pct}</span>`;
     legendHost.appendChild(row);
   });
 }
 
-// 03: Multiple Time Series with direct labels
+// Chart 3 (Chart.js): Multi-line Genre Chart with anti-collision direct labels
 function buildGenreToggles() {
   const host = document.getElementById('multi-genre-toggles');
   if (!host || !state.summary) return;
@@ -725,118 +887,186 @@ function buildGenreToggles() {
       buildGenreToggles();
       renderMultiChart();
     });
-    btn.addEventListener('mouseenter', () => { state.multi.focusGenre = g; renderMultiChart(); });
-    btn.addEventListener('mouseleave', () => { state.multi.focusGenre = null; renderMultiChart(); });
-    btn.addEventListener('focus', () => { state.multi.focusGenre = g; renderMultiChart(); });
-    btn.addEventListener('blur', () => { state.multi.focusGenre = null; renderMultiChart(); });
+    btn.addEventListener('mouseenter', () => { state.multi.focusGenre = g; applyMultiFocus(); });
+    btn.addEventListener('mouseleave', () => { state.multi.focusGenre = null; applyMultiFocus(); });
+    btn.addEventListener('focus', () => { state.multi.focusGenre = g; applyMultiFocus(); });
+    btn.addEventListener('blur', () => { state.multi.focusGenre = null; applyMultiFocus(); });
     host.appendChild(btn);
   });
 }
 
-function resolveLabelCollisions(items, minGap, yMin, yMax) {
-  const sorted = [...items].sort((a, b) => a.targetY - b.targetY);
-  sorted.forEach((it) => { it.y = Math.max(yMin, Math.min(yMax, it.targetY)); });
-  for (let i = 1; i < sorted.length; i++) {
-    if (sorted[i].y - sorted[i - 1].y < minGap) sorted[i].y = sorted[i - 1].y + minGap;
-  }
-  if (sorted.length && sorted[sorted.length - 1].y > yMax) {
-    sorted[sorted.length - 1].y = yMax;
-    for (let i = sorted.length - 2; i >= 0; i--) {
-      if (sorted[i + 1].y - sorted[i].y < minGap) sorted[i].y = sorted[i + 1].y - minGap;
-    }
-  }
-  return sorted;
+function applyMultiFocus() {
+  const chart = charts.multi;
+  if (!chart) return;
+  chart.data.datasets.forEach((ds) => {
+    const col = genreColor(ds.label);
+    const dimmed = state.multi.focusGenre && state.multi.focusGenre !== ds.label;
+    ds.borderColor = dimmed ? colorAlpha(col, 0.16) : col;
+    ds.borderWidth = state.multi.focusGenre === ds.label ? 3.2 : 2.1;
+    ds.pointBackgroundColor = dimmed ? colorAlpha(col, 0.18) : col;
+  });
+  chart.update('none');
 }
 
+const multiDirectLabelPlugin = {
+  id: 'multiDirectLabelPlugin',
+  afterDatasetsDraw(chart) {
+    const opts = chart.options.plugins.multiDirectLabelPlugin;
+    if (!opts || opts.isCompact) return;
+    const { ctx, chartArea } = chart;
+    const items = [];
+    chart.data.datasets.forEach((ds, idx) => {
+      if (!chart.isDatasetVisible(idx)) return;
+      const meta = chart.getDatasetMeta(idx);
+      let lastPt = null;
+      let lastVal = null;
+      for (let i = meta.data.length - 1; i >= 0; i--) {
+        if (ds.data[i] !== null && ds.data[i] !== undefined) {
+          lastPt = meta.data[i];
+          lastVal = ds.data[i];
+          break;
+        }
+      }
+      if (!lastPt) return;
+      const dimmed = state.multi.focusGenre && state.multi.focusGenre !== ds.label;
+      items.push({
+        label: ds.label,
+        val: lastVal,
+        color: genreColor(ds.label),
+        dimmed,
+        lastX: lastPt.x,
+        targetY: lastPt.y
+      });
+    });
+
+    const placed = resolveLabelCollisions(items, 18, chartArea.top + 8, chartArea.bottom - 6);
+    ctx.save();
+    placed.forEach((it) => {
+      ctx.strokeStyle = colorAlpha(it.color, it.dimmed ? 0.15 : 0.55);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(it.lastX + 4, it.targetY);
+      ctx.lineTo(chartArea.right + 10, it.y);
+      ctx.stroke();
+
+      const labelVal = it.val === null || it.val === undefined
+        ? 'n/a'
+        : opts.metric === 'count'
+          ? nf(it.val)
+          : opts.metric === 'price'
+            ? `$${nDec(it.val, 2)}`
+            : `${nDec(it.val, 1)}%`;
+
+      ctx.font = `500 12px ${opts.t.fontBody}`;
+      ctx.fillStyle = it.dimmed ? colorAlpha(it.color, 0.28) : it.color;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`${it.label} · ${labelVal}`, chartArea.right + 14, it.y);
+    });
+    ctx.restore();
+  }
+};
+
 function renderMultiChart() {
-  const host = document.getElementById('chart-multi');
+  const wrap = document.getElementById('multi-canvas-wrap');
+  const canvas = document.getElementById('chart-multi');
   const emptyEl = document.getElementById('multi-empty');
-  if (!host || !state.summary) return;
-  if (state.multi.activeGenres.length === 0) { host.hidden = true; emptyEl.hidden = false; return; }
-  host.hidden = false;
+  if (!wrap || !canvas || !state.summary || !window.Chart) return;
+  if (state.multi.activeGenres.length === 0) {
+    wrap.hidden = true;
+    emptyEl.hidden = false;
+    destroyChart('multi');
+    return;
+  }
+  wrap.hidden = false;
   emptyEl.hidden = true;
+
+  const isCompact = window.innerWidth < 680;
+  state.multi.isCompact = isCompact;
 
   const metric = state.multi.metric;
   const data = state.summary.yearly;
-  const n = data.length;
-  const W = 980;
-  const H = 368;
-  const m = { top: 24, right: 184, bottom: 38, left: 60 };
-  const pw = W - m.left - m.right;
-  const ph = H - m.top - m.bottom;
-
+  const t = chartTheme();
   const fieldFor = (g) => (metric === 'count' ? g : metric === 'pct' ? `${g}_pct` : metric === 'price' ? `${g}_avg_price` : `${g}_pos_ratio`);
   const formatVal = (v) => (v === null || v === undefined ? 'n/a' : metric === 'count' ? nf(v) : metric === 'price' ? `$${nDec(v, 2)}` : `${nDec(v, 1)}%`);
 
-  const allVals = [];
-  state.multi.activeGenres.forEach((g) => data.forEach((d) => { const v = d[fieldFor(g)]; if (v !== null && v !== undefined) allVals.push(v); }));
-  const yMinVal = metric === 'pos_ratio' ? Math.max(0, Math.floor(Math.min(...allVals) / 5) * 5 - 5) : 0;
-  const yMaxVal = metric === 'pos_ratio' ? 100 : niceMax(Math.max(...allVals, 1));
-  const xPos = (i) => m.left + (i / (n - 1)) * pw;
-  const yPos = (v) => m.top + ph - ((v - yMinVal) / (yMaxVal - yMinVal)) * ph;
-
-  host.innerHTML = '';
-  const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' }, host);
-
-  for (let t = 0; t <= 4; t++) {
-    const val = yMinVal + ((yMaxVal - yMinVal) / 4) * t;
-    const y = yPos(val);
-    svgEl('line', { x1: m.left, y1: y, x2: m.left + pw, y2: y, class: t === 0 ? 'axis-baseline' : 'grid-line' }, svg);
-    const lbl = svgEl('text', { x: m.left - 10, y: y + 4, 'text-anchor': 'end', class: 'axis-text' }, svg);
-    lbl.textContent = metric === 'count' ? nf(val) : metric === 'price' ? `$${val.toFixed(0)}` : `${Math.round(val)}%`;
-  }
-
-  data.forEach((d, i) => {
-    if (d.year % 2 === 0 || i === n - 1) {
-      const lbl = svgEl('text', { x: xPos(i), y: H - 14, 'text-anchor': 'middle', class: 'axis-text' }, svg);
-      lbl.textContent = String(d.year);
-    }
-  });
-
-  const labelItems = [];
-  state.multi.activeGenres.forEach((g) => {
-    const f = fieldFor(g);
+  const datasets = state.multi.activeGenres.map((g) => {
     const col = genreColor(g);
     const dimmed = state.multi.focusGenre && state.multi.focusGenre !== g;
-    const pts = [];
-    data.forEach((d, i) => { if (d[f] !== null && d[f] !== undefined) pts.push({ x: xPos(i), y: yPos(d[f]), v: d[f] }); });
-    if (!pts.length) return;
-    const dStr = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-    svgEl('path', { d: dStr, fill: 'none', stroke: col, 'stroke-width': state.multi.focusGenre === g ? 3.2 : 2.1, 'stroke-opacity': dimmed ? 0.16 : 0.96, 'stroke-linejoin': 'round' }, svg);
-    const last = pts[pts.length - 1];
-    svgEl('circle', { cx: last.x, cy: last.y, r: state.multi.focusGenre === g ? 4.2 : 3, fill: col, opacity: dimmed ? 0.2 : 1 }, svg);
-    const hitLine = svgEl('path', { d: dStr, fill: 'none', stroke: 'transparent', 'stroke-width': 12, style: 'cursor: pointer' }, svg);
-    hitLine.addEventListener('mouseenter', () => { state.multi.focusGenre = g; renderMultiChart(); });
-    hitLine.addEventListener('mouseleave', () => { state.multi.focusGenre = null; renderMultiChart(); });
-    labelItems.push({ genre: g, color: col, lastVal: last.v, targetY: last.y, dimmed, lastX: last.x });
+    const pts = data.map((d) => {
+      const v = d[fieldFor(g)];
+      return v === null || v === undefined ? null : v;
+    });
+    return {
+      label: g,
+      data: pts,
+      borderColor: dimmed ? colorAlpha(col, 0.16) : col,
+      backgroundColor: 'transparent',
+      borderWidth: state.multi.focusGenre === g ? 3.2 : 2.1,
+      tension: 0.16,
+      spanGaps: true,
+      pointRadius: pts.map((_, i) => (i === pts.length - 1 ? 3.5 : 0)),
+      pointHoverRadius: 5,
+      pointBackgroundColor: col,
+      pointBorderColor: t.card,
+      pointBorderWidth: 1.5
+    };
   });
 
-  resolveLabelCollisions(labelItems, 19, m.top + 8, m.top + ph - 4).forEach((it) => {
-    svgEl('line', { x1: it.lastX + 4, y1: it.targetY, x2: m.left + pw + 10, y2: it.y, stroke: it.color, 'stroke-width': 1, 'stroke-opacity': it.dimmed ? 0.15 : 0.5 }, svg);
-    const t = svgEl('text', { x: m.left + pw + 14, y: it.y + 4, fill: it.color, opacity: it.dimmed ? 0.26 : 1, class: 'direct-label' }, svg);
-    t.textContent = `${it.genre} · ${formatVal(it.lastVal)}`;
+  destroyChart('multi');
+  charts.multi = new Chart(canvas, {
+    type: 'line',
+    data: {
+      labels: data.map((d) => String(d.year)),
+      datasets
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: entranceAnim(520),
+      interaction: { mode: 'index', intersect: false },
+      layout: { padding: { top: 8, right: isCompact ? 10 : 168, left: 0, bottom: 0 } },
+      plugins: {
+        legend: {
+          display: isCompact,
+          position: 'top',
+          align: 'start',
+          labels: {
+            color: t.text2,
+            boxWidth: 10,
+            usePointStyle: true,
+            font: { family: t.fontBody, size: 11 }
+          }
+        },
+        tooltip: chartTooltipConfig(t, {
+          label(ctx) {
+            return `${ctx.dataset.label}: ${formatVal(ctx.parsed.y)}`;
+          }
+        }),
+        multiDirectLabelPlugin: { isCompact, metric, t }
+      },
+      scales: {
+        x: {
+          grid: { display: false },
+          border: { color: t.hairlineStrong },
+          ticks: { color: t.text3, maxRotation: 0, font: { family: t.fontMono, size: 11 } }
+        },
+        y: {
+          beginAtZero: metric !== 'pos_ratio',
+          suggestedMax: metric === 'pos_ratio' ? 100 : undefined,
+          grid: { color: t.hairline },
+          border: { display: false },
+          ticks: {
+            color: t.text3,
+            maxTicksLimit: 5,
+            font: { family: t.fontMono, size: 11 },
+            callback: (v) => (metric === 'count' ? nf(v) : metric === 'price' ? `$${Math.round(v)}` : `${Math.round(v)}%`)
+          }
+        }
+      }
+    },
+    plugins: [multiDirectLabelPlugin]
   });
-
-  const hoverLine = svgEl('line', { x1: 0, y1: m.top, x2: 0, y2: m.top + ph, stroke: cssVar('--text-3'), 'stroke-width': 1, 'stroke-dasharray': '3 3', opacity: 0 }, svg);
-  const hit = svgEl('rect', { x: m.left, y: m.top, width: pw, height: ph, fill: 'transparent', style: 'cursor: crosshair' }, svg);
-  const onMove = (evt) => {
-    const pt = svg.createSVGPoint();
-    pt.x = evt.clientX;
-    pt.y = evt.clientY;
-    const ctm = svg.getScreenCTM();
-    if (!ctm) return;
-    const loc = pt.matrixTransform(ctm.inverse());
-    const idx = Math.max(0, Math.min(n - 1, Math.round(((loc.x - m.left) / pw) * (n - 1))));
-    const d = data[idx];
-    hoverLine.setAttribute('x1', xPos(idx));
-    hoverLine.setAttribute('x2', xPos(idx));
-    hoverLine.setAttribute('opacity', 0.9);
-    const rows = state.multi.activeGenres.map((g) => [g, d[fieldFor(g)], formatVal(d[fieldFor(g)])]).sort((a, b) => (b[1] || 0) - (a[1] || 0)).map(([g, , f]) => [g, f]);
-    showTooltip(evt, String(d.year), rows);
-  };
-  hit.addEventListener('pointermove', onMove);
-  hit.addEventListener('pointerdown', onMove);
-  hit.addEventListener('pointerleave', () => { hoverLine.setAttribute('opacity', 0); hideTooltip(); });
 
   const metricNote = {
     count: 'Jumlah rilis tahunan (label kanan adalah nilai 2025)',
@@ -847,7 +1077,7 @@ function renderMultiChart() {
   document.getElementById('multi-note').textContent = metricNote[metric];
 }
 
-// 04: Seasonal Heatmap + Profile
+// 04: Seasonal SVG Heatmap + Chart.js Monthly Overlay + Chart.js Day-of-Week Bar Chart
 function renderHeatmap() {
   const host = document.getElementById('chart-heatmap');
   if (!host || !state.summary) return;
@@ -914,86 +1144,192 @@ function renderHeatmap() {
   });
 }
 
-function renderSeasonalProfile() {
-  const host = document.getElementById('chart-seasonal-profile');
-  if (!host || !state.summary) return;
-  const W = 460;
-  const H = 408;
-  const m = { top: 24, right: 48, bottom: 40, left: 48 };
-  const pw = W - m.left - m.right;
-  const ph = H - m.top - m.bottom;
+const oktNovBandPlugin = {
+  id: 'oktNovBandPlugin',
+  beforeDatasetsDraw(chart) {
+    const opts = chart.options.plugins.oktNovBandPlugin;
+    if (!opts) return;
+    const { ctx, chartArea, scales: { x } } = chart;
+    const x9 = x.getPixelForValue(9);
+    const x10 = x.getPixelForValue(10);
+    const pad = 10;
+    ctx.save();
+    ctx.fillStyle = colorAlpha(opts.peak, 0.1);
+    ctx.fillRect(x9 - pad, chartArea.top, x10 - x9 + pad * 2, chartArea.bottom - chartArea.top);
+    ctx.font = `500 10.5px ${opts.fontBody}`;
+    ctx.fillStyle = opts.peak;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ctx.fillText('Okt-Nov', (x9 + x10) / 2, chartArea.top + 3);
+    ctx.restore();
+  }
+};
 
-  host.innerHTML = '';
-  const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' }, host);
+function renderSeasonalOverlayChart() {
+  const canvas = document.getElementById('chart-seasonal-overlay');
+  if (!canvas || !state.summary || !window.Chart) return;
+  const t = chartTheme();
+  const years = [2021, 2022, 2023, 2024, 2025];
+  const baseColors = [
+    state.theme === 'dark' ? '#6b7d90' : '#9aa7b4',
+    t.ash,
+    t.ochre,
+    t.slate,
+    t.peak
+  ];
 
-  if (state.seasonal.view === 'monthly') {
-    const monthly = state.summary.monthly;
-    const years = [2021, 2022, 2023, 2024, 2025];
-    const lineColors = [cssVar('--hairline-strong'), cssVar('--core-ash'), cssVar('--core-ochre'), cssVar('--core-slate'), cssVar('--peak')];
-    const yMax = niceMax(Math.max(...monthly.filter((d) => years.includes(d.year)).map((d) => d.releases)));
-    const xPos = (i) => m.left + (i / 11) * pw;
-    const yPos = (v) => m.top + ph - (v / yMax) * ph;
+  const datasets = years.map((yr, idx) => {
+    const recs = state.summary.monthly.filter((d) => d.year === yr).sort((a, b) => a.month - b.month);
+    const isHL = state.seasonal.highlightYear === yr;
+    const dimmed = state.seasonal.highlightYear !== null && !isHL;
+    return {
+      label: String(yr),
+      data: recs.map((d) => d.releases),
+      borderColor: dimmed ? colorAlpha(baseColors[idx], 0.18) : baseColors[idx],
+      backgroundColor: 'transparent',
+      borderWidth: yr === 2025 || isHL ? 2.4 : 1.5,
+      tension: 0.2,
+      pointRadius: yr === 2025 ? 2.2 : 0,
+      pointHoverRadius: 4.5,
+      pointBackgroundColor: baseColors[idx]
+    };
+  });
 
-    for (let t = 0; t <= 4; t++) {
-      const val = (yMax / 4) * t;
-      const y = yPos(val);
-      svgEl('line', { x1: m.left, y1: y, x2: m.left + pw, y2: y, class: t === 0 ? 'axis-baseline' : 'grid-line' }, svg);
-      const lbl = svgEl('text', { x: m.left - 8, y: y + 4, 'text-anchor': 'end', class: 'axis-text' }, svg);
-      lbl.textContent = nf(val);
-    }
+  destroyChart('seasonalOverlay');
+  charts.seasonalOverlay = new Chart(canvas, {
+    type: 'line',
+    data: { labels: MONTH_NAMES_SHORT, datasets },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: state.seasonal.sweeping ? false : entranceAnim(500),
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: {
+          display: true,
+          position: 'top',
+          align: 'start',
+          labels: {
+            color: t.text2,
+            boxWidth: 10,
+            usePointStyle: true,
+            padding: 8,
+            font: { family: t.fontMono, size: 11 }
+          }
+        },
+        tooltip: chartTooltipConfig(t, {
+          label: (ctx) => `${ctx.dataset.label}: ${nf(ctx.parsed.y)} game`
+        }),
+        oktNovBandPlugin: { peak: t.peak, fontBody: t.fontBody }
+      },
+      scales: {
+        x: {
+          grid: { display: false },
+          border: { color: t.hairlineStrong },
+          ticks: { color: t.text3, font: { family: t.fontMono, size: 10.5 } }
+        },
+        y: {
+          beginAtZero: true,
+          grid: { color: t.hairline },
+          border: { display: false },
+          ticks: { color: t.text3, maxTicksLimit: 4, font: { family: t.fontMono, size: 10.5 }, callback: (v) => nf(v) }
+        }
+      }
+    },
+    plugins: [oktNovBandPlugin]
+  });
+}
 
-    MONTH_NAMES_SHORT.forEach((mn, idx) => {
-      const lbl = svgEl('text', { x: xPos(idx), y: H - 14, 'text-anchor': 'middle', class: 'axis-text' }, svg);
-      lbl.textContent = mn;
+// Chart 4 (Chart.js): Bar Chart of average releases per day of week
+const barValueLabelPlugin = {
+  id: 'barValueLabelPlugin',
+  afterDatasetsDraw(chart) {
+    const opts = chart.options.plugins.barValueLabelPlugin;
+    if (!opts) return;
+    const { ctx } = chart;
+    const meta = chart.getDatasetMeta(0);
+    ctx.save();
+    ctx.font = `500 10.5px ${opts.fontMono}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    meta.data.forEach((bar, i) => {
+      const val = chart.data.datasets[0].data[i];
+      ctx.fillStyle = i === opts.peakIdx ? opts.accent : opts.text2;
+      ctx.fillText(nDec(val, 1), bar.x, bar.y - 4);
     });
+    ctx.restore();
+  }
+};
 
-    svgEl('rect', { x: xPos(9) - 8, y: m.top, width: xPos(10) - xPos(9) + 16, height: ph, fill: cssVar('--peak'), 'fill-opacity': 0.08, rx: 4 }, svg);
-    const peakNote = svgEl('text', { x: (xPos(9) + xPos(10)) / 2, y: m.top + 14, 'text-anchor': 'middle', fill: cssVar('--peak'), class: 'annotation-label' }, svg);
-    peakNote.textContent = 'Okt-Nov';
+function renderDowBarChart() {
+  const canvas = document.getElementById('chart-dow-bar');
+  if (!canvas || !state.summary || !window.Chart) return;
+  const dow = state.summary.dow;
+  const t = chartTheme();
+  const peakIdx = dow.avg_per_day.indexOf(Math.max(...dow.avg_per_day));
+  const weekendLow = Math.min(dow.avg_per_day[5], dow.avg_per_day[6]);
 
-    const yrLabels = [];
-    years.forEach((y, yIdx) => {
-      const recs = monthly.filter((d) => d.year === y);
-      const pathD = recs.map((d, i) => `${i === 0 ? 'M' : 'L'}${xPos(i).toFixed(1)},${yPos(d.releases).toFixed(1)}`).join(' ');
-      const isHL = state.seasonal.highlightYear === y;
-      const dimmed = state.seasonal.highlightYear !== null && !isHL;
-      svgEl('path', { d: pathD, fill: 'none', stroke: lineColors[yIdx], 'stroke-width': y === 2025 || isHL ? 2.6 : 1.6, 'stroke-opacity': dimmed ? 0.2 : 0.96 }, svg);
-      yrLabels.push({ yr: y, color: lineColors[yIdx], targetY: yPos(recs[11].releases), dimmed });
-    });
-    resolveLabelCollisions(yrLabels, 15, m.top + 10, m.top + ph - 4).forEach((it) => {
-      const lbl = svgEl('text', { x: xPos(11) + 6, y: it.y + 4, 'text-anchor': 'start', fill: it.yr === 2021 ? cssVar('--text-3') : it.color, opacity: it.dimmed ? 0.26 : 1, class: 'direct-label-val' }, svg);
-      lbl.textContent = String(it.yr);
-    });
+  destroyChart('dowBar');
+  charts.dowBar = new Chart(canvas, {
+    type: 'bar',
+    data: {
+      labels: dow.labels.map((d) => d.slice(0, 3)),
+      datasets: [
+        {
+          label: 'Rata-rata rilis / hari',
+          data: dow.avg_per_day,
+          backgroundColor: dow.avg_per_day.map((_, i) =>
+            i === peakIdx ? t.accent : i >= 5 ? colorAlpha(t.ash, 0.42) : colorAlpha(t.slate, 0.62)
+          ),
+          borderColor: dow.avg_per_day.map((_, i) => (i === peakIdx ? t.accent : t.hairlineStrong)),
+          borderWidth: 1,
+          borderRadius: 4,
+          borderSkipped: false,
+          maxBarThickness: 44
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: entranceAnim(560),
+      layout: { padding: { top: 18 } },
+      plugins: {
+        legend: { display: false },
+        tooltip: chartTooltipConfig(t, {
+          title: (items) => (items.length ? dow.labels[items[0].dataIndex] : ''),
+          label(ctx) {
+            const idx = ctx.dataIndex;
+            return [
+              `Rata-rata / hari: ${nDec(dow.avg_per_day[idx], 2)} game`,
+              `Total 2006-2025: ${nf(dow.counts[idx])} game`
+            ];
+          }
+        }),
+        barValueLabelPlugin: { peakIdx, accent: t.accent, text2: t.text2, fontMono: t.fontMono }
+      },
+      scales: {
+        x: {
+          grid: { display: false },
+          border: { color: t.hairlineStrong },
+          ticks: { color: t.text3, font: { family: t.fontMono, size: 11 } }
+        },
+        y: {
+          beginAtZero: true,
+          suggestedMax: niceMax(Math.max(...dow.avg_per_day) * 1.15),
+          grid: { color: t.hairline },
+          border: { display: false },
+          ticks: { color: t.text3, maxTicksLimit: 4, font: { family: t.fontMono, size: 10.5 }, callback: (v) => nDec(v, 0) }
+        }
+      }
+    },
+    plugins: [barValueLabelPlugin]
+  });
 
-    document.getElementById('seasonal-profile-note').textContent = 'Overlay 2021 sampai 2025: puncak konsisten Oktober dan November';
-  } else {
-    const dow = state.summary.dow;
-    const maxV = niceMax(Math.max(...dow.avg_per_day));
-    const slot = pw / 7;
-    const bw = slot * 0.62;
-    for (let t = 0; t <= 4; t++) {
-      const val = (maxV / 4) * t;
-      const y = m.top + ph - (val / maxV) * ph;
-      svgEl('line', { x1: m.left, y1: y, x2: m.left + pw, y2: y, class: t === 0 ? 'axis-baseline' : 'grid-line' }, svg);
-      const lbl = svgEl('text', { x: m.left - 8, y: y + 4, 'text-anchor': 'end', class: 'axis-text' }, svg);
-      lbl.textContent = nDec(val, 1);
-    }
-    const peakIdx = dow.avg_per_day.indexOf(Math.max(...dow.avg_per_day));
-    dow.labels.forEach((day, i) => {
-      const v = dow.avg_per_day[i];
-      const bh = (v / maxV) * ph;
-      const x = m.left + i * slot + (slot - bw) / 2;
-      const y = m.top + ph - bh;
-      const rect = svgEl('rect', { x, y, width: bw, height: bh, rx: 4, fill: i === peakIdx ? cssVar('--accent') : cssVar('--raised'), stroke: i === peakIdx ? 'none' : cssVar('--hairline-strong'), 'stroke-width': 1 }, svg);
-      rect.addEventListener('pointerenter', (evt) => showTooltip(evt, day, [['Rata-rata / hari', `${nDec(v, 2)} rilis`], ['Total 2006-2025', `${nf(dow.counts[i])} game`]]));
-      rect.addEventListener('pointermove', positionTooltip);
-      rect.addEventListener('pointerleave', hideTooltip);
-      const valLbl = svgEl('text', { x: x + bw / 2, y: y - 6, 'text-anchor': 'middle', class: 'axis-text' }, svg);
-      valLbl.textContent = nDec(v, 1);
-      const dayLbl = svgEl('text', { x: x + bw / 2, y: H - 14, 'text-anchor': 'middle', class: 'axis-text' }, svg);
-      dayLbl.textContent = day.slice(0, 3);
-    });
-    document.getElementById('seasonal-profile-note').textContent = `Puncak harian jatuh pada ${dow.labels[peakIdx]} (${nDec(dow.avg_per_day[peakIdx], 2)} game/hari)`;
+  const ratio = weekendLow > 0 ? (dow.avg_per_day[peakIdx] / weekendLow).toFixed(1).replace('.', ',') : '-';
+  const dowNote = document.getElementById('seasonal-dow-note');
+  if (dowNote) {
+    dowNote.textContent = `Puncak ${dow.labels[peakIdx]} (${nDec(dow.avg_per_day[peakIdx], 2)}/hari), ${ratio}x dibanding akhir pekan`;
   }
 }
 
@@ -1007,7 +1343,7 @@ function toggleYearSweep() {
     btn.textContent = 'Sorot tahun';
     btn.setAttribute('aria-pressed', 'false');
     renderHeatmap();
-    renderSeasonalProfile();
+    renderSeasonalOverlayChart();
     return;
   }
   if (prefersReducedMotion()) { document.getElementById('heat-hover-note').textContent = 'Pilih sel secara manual'; return; }
@@ -1017,12 +1353,12 @@ function toggleYearSweep() {
   let yr = 2006;
   state.seasonal.highlightYear = yr;
   renderHeatmap();
-  renderSeasonalProfile();
+  renderSeasonalOverlayChart();
   state.seasonal.sweepTimer = setInterval(() => {
     yr = yr >= 2025 ? 2006 : yr + 1;
     state.seasonal.highlightYear = yr;
     renderHeatmap();
-    renderSeasonalProfile();
+    renderSeasonalOverlayChart();
     document.getElementById('heat-hover-note').textContent = `Sorotan ${yr}`;
   }, 560);
 }
@@ -1067,7 +1403,7 @@ function openDrilldown(ym, triggerEl) {
   if (typeof dialog.showModal === 'function') dialog.showModal();
 }
 
-// 05: Trend Lab
+// 05: Live Trend Lab (SVG bonus module)
 function getTrendSeries() {
   if (state.trend.freq === 'monthly') return { labels: state.summary.monthly.map((d) => d.ym), values: state.summary.monthly.map((d) => d.releases), unit: 'bln' };
   const allDays = state.summary.daily_compact.releases;
@@ -1220,7 +1556,7 @@ function renderTrendLab() {
   document.getElementById('trend-tradeoff-note').textContent = `Window ${w2} ${unit} memangkas simpangan baku ${nDec(smoothPct, 1)}%, namun mengorbankan ${nan2} observasi awal (${nDec((nan2 / n) * 100, 1)}%) menjadi NaN.`;
 }
 
-// 06: Animated Genre Race + Steam Library Table
+// 06: Animated Genre Race + Top Games Explorer
 function renderRaceChart() {
   const host = document.getElementById('chart-race');
   if (!host || !state.summary) return;
@@ -1321,12 +1657,21 @@ function renderGamesTable() {
 
 function populateMetadata() {
   const m = state.summary.meta;
-  document.getElementById('meta-clean').textContent = nf(m.clean_rows);
+  if (!state.kpiAnimated) {
+    state.kpiAnimated = true;
+    animateValue(document.getElementById('meta-clean'), m.clean_rows, nf, 880);
+    animateValue(document.getElementById('meta-peak-year'), m.peak_year.releases, nf, 880);
+    animateValue(document.getElementById('meta-peak-month'), m.peak_month.releases, nf, 880);
+    animateValue(document.getElementById('meta-median-price'), m.median_paid_price, (v) => `$${nDec(v, 2)}`, 880);
+  } else {
+    document.getElementById('meta-clean').textContent = nf(m.clean_rows);
+    document.getElementById('meta-peak-year').textContent = nf(m.peak_year.releases);
+    document.getElementById('meta-peak-month').textContent = nf(m.peak_month.releases);
+    document.getElementById('meta-median-price').textContent = `$${nDec(m.median_paid_price, 2)}`;
+  }
+
   document.getElementById('meta-window').textContent = `${m.window[0]} sampai ${m.window[1]}`;
-  document.getElementById('meta-peak-year').textContent = nf(m.peak_year.releases);
-  document.getElementById('meta-peak-month').textContent = nf(m.peak_month.releases);
   document.getElementById('meta-peak-month-sub').textContent = `${m.peak_month.ym}, tanpa Playtest`;
-  document.getElementById('meta-median-price').textContent = `$${nDec(m.median_paid_price, 2)}`;
   const freePct = ((m.free_games_clean / m.clean_rows) * 100).toFixed(1).replace('.', ',');
   document.getElementById('meta-free-share').textContent = `${freePct}% katalog gratis`;
 
@@ -1346,7 +1691,8 @@ function renderAll() {
   buildGenreToggles();
   renderMultiChart();
   renderHeatmap();
-  renderSeasonalProfile();
+  renderSeasonalOverlayChart();
+  renderDowBarChart();
   renderTrendLab();
   renderRaceChart();
   renderGamesTable();
@@ -1379,7 +1725,7 @@ function bindControls() {
   }));
   document.getElementById('line-speed').addEventListener('change', (e) => { state.line.speed = Number(e.target.value); });
   document.getElementById('line-play-btn').addEventListener('click', () => { if (state.line.playing) stopLineAnimation(); else startLineAnimation(); });
-  document.getElementById('line-scrubber').addEventListener('input', (e) => { stopLineAnimation(); state.line.cursor = Number(e.target.value); renderLineChart(); });
+  document.getElementById('line-scrubber').addEventListener('input', (e) => { stopLineAnimation(); state.line.cursor = Number(e.target.value); renderLineChart(true); });
 
   document.querySelectorAll('.chapter-btn').forEach((btn) => btn.addEventListener('click', () => {
     stopLineAnimation();
@@ -1388,7 +1734,7 @@ function bindControls() {
     const idx = series.findIndex((d) => d.year === targetYear && (state.line.gran === 'yearly' || d.key.endsWith('11') || d.key.endsWith('Q4')));
     const fallback = series.findIndex((d) => d.year === targetYear);
     state.line.cursor = (idx >= 0 ? idx : Math.max(0, fallback)) + 1;
-    renderLineChart();
+    renderLineChart(true);
   }));
 
   document.querySelectorAll('.area-mode-btn').forEach((btn) => btn.addEventListener('click', () => {
@@ -1405,11 +1751,6 @@ function bindControls() {
 
   document.getElementById('heat-sweep-btn').addEventListener('click', toggleYearSweep);
   document.getElementById('heat-scale-mode').addEventListener('change', (e) => { state.seasonal.scaleMode = e.target.value; renderHeatmap(); });
-  document.querySelectorAll('.seasonal-tab-btn').forEach((btn) => btn.addEventListener('click', () => {
-    state.seasonal.view = btn.dataset.view;
-    document.querySelectorAll('.seasonal-tab-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-    renderSeasonalProfile();
-  }));
 
   const dialog = document.getElementById('drill-dialog');
   document.getElementById('drill-close-btn').addEventListener('click', () => dialog.close());
@@ -1456,7 +1797,17 @@ function bindControls() {
     sections.forEach((sec) => io.observe(sec));
   }
 
-  document.getElementById('retry-load-btn').addEventListener('click', loadData);
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (!state.summary || !window.Chart) return;
+      const nowCompact = window.innerWidth < 680;
+      if (nowCompact !== state.multi.isCompact) renderMultiChart();
+    }, 180);
+  });
+
+  document.getElementById('retry-load-btn').addEventListener('click', () => window.location.reload());
 }
 
 // Dynamic script loader bypasses CORS blocks when opened directly via file://
@@ -1487,6 +1838,10 @@ async function loadData() {
   contentEl.hidden = true;
 
   try {
+    if (!window.Chart) {
+      throw new Error('Pustaka Chart.js gagal dimuat dari CDN jsdelivr.net. Periksa koneksi internet lalu muat ulang halaman.');
+    }
+
     let payload;
     if (window.location.protocol === 'file:') {
       payload = await loadOfflineBundle();
@@ -1522,7 +1877,7 @@ async function loadData() {
     statusEl.hidden = true;
     errEl.hidden = false;
     document.getElementById('global-error-msg').textContent =
-      `Tidak dapat memuat dataset (${err.message}). Pastikan folder data/ lengkap di sebelah index.html.`;
+      `Tidak dapat memuat dashboard (${err.message}).`;
   }
 }
 
@@ -1532,7 +1887,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const val = localStorage.getItem('sra-theme-v2');
     if (val === 'dark' || val === 'light') saved = val;
   } catch {
-    // Ignore storage denial.
+    // Ignore storage restriction.
   }
   applyTheme(saved);
   bindControls();

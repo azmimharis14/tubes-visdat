@@ -640,11 +640,12 @@ display(HTML(js_html))
 
 | No | Nama Tools AI | Bagian yang Dibantu | Bentuk Bantuan / Tujuan Prompt | Tingkat Ketergantungan |
 |---|---|---|---|---|
-| 1 | Google Gemini / Antigravity | Eksplorasi & Preprocessing Data | Membantu menulis skrip Python pembersihan `steam_games.parquet` (deteksi Playtest, outlier harga, agregasi harian/bulanan/tahunan) | Sedang |
-| 2 | Google Gemini / Antigravity | Visualisasi Matplotlib, Seaborn, Plotly & Web App Vercel | Membantu menyusun sintaks direct labeling tanpa tumpang tindih, area NaN `axvspan`, animasi `FuncAnimation`, serta antarmuka web HTML/CSS/SVG interaktif siap deploy di Vercel | Sedang |
-| 3 | Google Gemini / Antigravity | Penyusunan Dokumen Laporan & Slide | Membantu merapikan struktur laporan PDF (5 halaman), slide PPTX (10 slide), dan pemeriksaan kepatuhan rubrik tugas | Rendah |
+| 1 | Google Gemini | Eksplorasi & Preprocessing Data | Membantu menulis skrip Python pembersihan `steam_games.parquet` (deteksi 8.135 Playtest, 309 outlier harga >$100, agregasi harian/bulanan/tahunan) | Sedang |
+| 2 | Google Gemini | Visualisasi Matplotlib, Seaborn, Plotly & Animasi | Membantu menyusun sintaks direct labeling tanpa tumpang tindih, area NaN `axvspan`, perbandingan `numpy.polyfit`, dan animasi `FuncAnimation` | Sedang |
+| 3 | Google Gemini / Antigravity | Migrasi Chart.js, QA & Dokumen Akhir | Membantu memigrasikan chart utama web ke Chart.js 4.4.1 via CDN, verifikasi Chrome CDP, laporan 5 halaman, slide 8 halaman, dan naskah presentasi live | Sedang |
+| 4 | Claude | Review Kesesuaian Rubrik & Revisi | Membantu mengaudit kesesuaian proyek terhadap `Final_Project.pdf` dan menyusun daftar revisi `REVISI_UAS_Visdat.md` | Rendah |
 
-**Metode Lampiran Screenshot Prompting:** Dikumpulkan terpisah dalam satu berkas/folder bernama **`Screenshot_AI_103012300044`** (opsi **b** pada Bagian 6 panduan PDF) serta ringkasan log prompt pada berkas `docs/DEKLARASI_AI.md`.
+**Metode Lampiran Screenshot Prompting:** Dikumpulkan terpisah dalam satu berkas/folder bernama **`Screenshot_AI_103012300044`** (opsi **b** pada Bagian 7 panduan `Final_Project.pdf`), berisi tangkapan layar **asli** percakapan Google Gemini / Antigravity dan Claude (nama platform, prompt, dan respons) serta ringkasan log prompt pada berkas `docs/DEKLARASI_AI.md`.
 
 ---
 

@@ -1,49 +1,50 @@
-# Steam Release Atlas: Tugas Besar UAS Visualisasi Data (CAK4XBB3)
+# Steam Release Atlas
 
-Analisis deret waktu, pemodelan tren, dan web visualisasi interaktif beranimasi berbasis **114.372 game terpublikasi** dari [Steam Games Dataset (FronkonGames)](https://www.kaggle.com/datasets/fronkongames/steam-games-dataset) selama 20 tahun penuh (2006 sampai 2025).
+> Dashboard visualisasi data deret waktu interaktif dan beranimasi dari 114.372 game terpublikasi di Steam (2006 sampai 2025) berdasarkan dataset publik FronkonGames.
 
-## Anggota Kelompok
-| Nama Lengkap | NIM |
-|---|---|
-| Muhammad Haris Azmi | 103012300044 |
-| Adika Ghivan Pratama | 103012300212 |
-| Raihan Muhammad Althaf Husen | 103012300139 |
-| Darrel Saverio | 103012300426 |
+Demo: `[ISI_URL_VERCEL_SETELAH_DEPLOY]`
 
-## Deploy ke Vercel (Siap Pakai)
-Folder root sudah dilengkapi `index.html`, `styles.css`, `app.js`, `data/*.json` (~452 KB total), `vercel.json`, dan `.vercelignore` (file mentah, PDF, PPTX, serta notebook tidak ikut ter-upload ke Vercel).
+## Isi Dashboard
+- Chart 1: Line Chart (`Chart.js`) menampilkan jumlah rilis game baru Steam per bulan, kuartal, dan tahun (2006 sampai 2025) lengkap dengan penanda tonggak Greenlight (2012), Steam Direct (2017), Pandemi (2020), dan puncak November 2025 (2.253 game).
+- Chart 2: Stacked Area Chart (`Chart.js`) menampilkan komposisi segmen harga (Gratis, Ekonomis <$10, Menengah $10-$30, Premium >$30), pertumbuhan katalog kumulatif, dan dukungan sistem operasi (Windows, macOS, Linux).
+- Chart 3: Multi-Line Chart (`Chart.js`) menampilkan perbandingan tren genre dengan direct labeling anti-tumpang tindih, filter chip genre, serta pilihan metrik (jumlah, pangsa %, rata-rata harga, dan % ulasan positif).
+- Chart 4: Bar Chart (`Chart.js`) menampilkan rata-rata rilis per hari dalam minggu (Jumat 24,3/hari vs Sabtu 4,9/hari), dipadukan dengan overlay musiman bulanan (`Chart.js`) dan modul tambahan SVG (Heatmap drilldown ke 8 game nyata, Live Trend Lab Moving Average/NaN + fitting model, serta Genre Race 2006 sampai 2025).
+- Fitur interaktif: tooltip saat hover di seluruh chart, toggle legend bawaan Chart.js, filter genre dan metrik, pencarian 180 game Steam teratas, pergantian skala (absolut/100% dan akar kuadrat/linear), serta modal drilldown heatmap dengan tautan langsung ke Steam Store.
+- Animasi: animasi entrance bawaan Chart.js pada setiap chart, count-up angka KPI utama saat halaman dimuat, pemutaran linimasa (Play/Pause + kecepatan 0.5x sampai 2x + scrubber), sorotan tahun heatmap, dan balapan peringkat genre 2006 sampai 2025.
 
-1. Push folder ini ke repository GitHub baru (file besar di `data_raw/` otomatis dikecualikan oleh `.gitignore`).
-2. Buka [vercel.com/new](https://vercel.com/new), impor repository tersebut.
-3. Biarkan **Framework Preset** = `Other` dan **Output Directory** = kosong (root), lalu klik **Deploy**.
-4. Atau langsung dari terminal: `npx vercel --prod`.
-5. Setelah URL Vercel terbit, perbarui placeholder `[ISI_URL_VERCEL_SETELAH_DEPLOY]` pada notebook, laporan, dan slide jika diperlukan.
+## Sumber Data
+- Nama dataset: Steam Games Dataset (oleh FronkonGames)
+- URL sumber (Kaggle): https://www.kaggle.com/datasets/fronkongames/steam-games-dataset
+- URL mirror resmi (Hugging Face): https://huggingface.co/datasets/FronkonGames/steam-games-dataset
 
-## Daftar Deliverable Sesuai Panduan
+## Cara Jalankan di Lokal
+```powershell
+# Jalur A (static):
+# Buka index.html langsung di browser (mendukung file:// melalui data/atlas_bundle.js) atau gunakan Live Server di VS Code.
+
+# Jalur B (server lokal Python):
+python -m http.server 8000
+# Buka http://localhost:8000
+```
+
+## Teknologi
+- Chart.js 4.4.1 (visualisasi utama: line, stacked area, multi-line, bar, seasonal overlay)
+- HTML + CSS + JavaScript (antarmuka responsif, mode gelap/terang, modul SVG tambahan)
+- Python (`pandas`, `numpy`, `matplotlib`, `seaborn`, `plotly`, `nbclient`) untuk preprocessing dan notebook analisis
+- Vercel (deployment statis)
+
+## Anggota
+- Muhammad Haris Azmi (103012300044)
+- Adika Ghivan Pratama (103012300212)
+- Raihan Muhammad Althaf Husen (103012300139)
+- Darrel Saverio (103012300426)
+
+## Struktur Berkas Utama
 | Komponen | Lokasi File |
 |---|---|
-| Web Interaktif & Animasi (Vercel) | `index.html`, `styles.css`, `app.js`, `data/*.json`, `vercel.json` |
-| Jupyter Notebook (`Run All` lolos) | `notebook/Tugas_Besar_UAS_Visdat_Steam.ipynb` |
+| Dashboard Web (Vercel) | `index.html`, `styles.css`, `app.js`, `data/*.json`, `vercel.json` |
+| Jupyter Notebook (`Run All`) | `notebook/Tugas_Besar_UAS_Visdat_Steam.ipynb` |
 | Laporan Singkat (5 halaman PDF) | `report/Laporan_Tugas_Besar_UAS_Visdat.pdf` |
-| Slide Presentasi (10 slide) | `slides/Presentasi_Tugas_Besar_UAS_Visdat.pptx` (dan `.pdf`) |
-| Naskah Video Presentasi (9:30) | `docs/Script_Video_Presentasi.md` |
-| Deklarasi Penggunaan AI (MD & PDF) | `docs/DEKLARASI_AI.md` & `report/Deklarasi_Penggunaan_AI.pdf` |
-| Animasi Standalone (GIF & MP4) | `figures/steam_timeline_animation.gif` & `.mp4` |
-| Spesifikasi Desain (Antislop) | `DESIGN.md` |
-
-## Menjalankan Web Secara Lokal
-```powershell
-python -m http.server 8000
-```
-Lalu buka `http://localhost:8000` di browser.
-
-## Reproduksibilitas Data & Skrip
-Seluruh angka dan grafik dihasilkan langsung dari data publik resmi (`data/train-00000-of-00001.parquet` pada [mirror Hugging Face FronkonGames](https://huggingface.co/datasets/FronkonGames/steam-games-dataset)):
-- `scripts/process_steam_data.py`: pembersihan 124.146 entri mentah menjadi 114.372 rilis penuh (2006 sampai 2025) beserta ekspor CSV/JSON.
-- `scripts/generate_figures.py`: pembuatan seluruh grafik statis PNG dan animasi GIF/MP4.
-- `scripts/build_notebook.py`: pembangunan dan eksekusi penuh `.ipynb` via `nbclient`.
-- `scripts/generate_pdfs.py`: ekspor PDF laporan (5 halaman) dan PDF deklarasi AI via Chrome headless.
-- `scripts/generate_slides.py`: pembuatan dek 10 slide PPTX.
-- `scripts/verify_webapp.py`: pengujian click-through Chrome CDP, aksesibilitas dasar, dan tangkapan layar lintas ukuran layar.
-
-> **Catatan Screenshot AI:** Sesuai ketentuan Bagian 6 pada `Midterm Project.pdf`, lampirkan tangkapan layar asli percakapan AI Anda sebagai `Screenshot_AI_103012300044.png` / `.pdf` saat pengumpulan akhir.
+| Slide Presentasi (8 slide) | `slides/Presentasi_Tugas_Besar_UAS_Visdat.pptx` dan `.pdf` |
+| Naskah Presentasi Live (10 menit) | `docs/Script_Presentasi_Live.md` |
+| Deklarasi Penggunaan AI | `docs/DEKLARASI_AI.md` dan `report/Deklarasi_Penggunaan_AI.pdf` |

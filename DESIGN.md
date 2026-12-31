@@ -1,4 +1,4 @@
-# DESIGN.md — Steam Release Atlas (Steam Library unslop edition)
+# DESIGN.md: Steam Release Atlas (Steam Library unslop edition)
 
 Credit: crafted using the `unslop` process by Damir Sokolovsky (@heydamir), CC BY 4.0.
 
