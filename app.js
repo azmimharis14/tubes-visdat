@@ -1093,9 +1093,11 @@ function renderHeatmap() {
         : 'linear-gradient(90deg, #e8eff4, #b8d1e2, #649cc0, #1d6fa3, #b03524)';
   }
 
-  const cellW = 42;
-  const cellH = 19;
-  const m = { top: 24, right: 12, bottom: 12, left: 48 };
+  const isCompact = window.innerWidth < 680;
+  state.seasonal.isCompact = isCompact;
+  const cellW = isCompact ? 23 : 42;
+  const cellH = isCompact ? 26 : 19;
+  const m = isCompact ? { top: 24, right: 4, bottom: 8, left: 36 } : { top: 24, right: 12, bottom: 12, left: 48 };
   const W = m.left + 12 * cellW + m.right;
   const H = m.top + years.length * cellH + m.bottom;
 
@@ -1111,7 +1113,7 @@ function renderHeatmap() {
     const isHL = state.seasonal.highlightYear === y;
     const isDimmed = state.seasonal.highlightYear !== null && !isHL;
     const yl = svgEl('text', {
-      x: m.left - 8, y: m.top + yIdx * cellH + 13, 'text-anchor': 'end',
+      x: m.left - 8, y: m.top + yIdx * cellH + cellH / 2 + 3.5, 'text-anchor': 'end',
       class: 'axis-text', fill: isHL ? cssVar('--accent') : cssVar('--text-3'), 'font-weight': isHL ? '500' : '400'
     }, svg);
     yl.textContent = String(y);
@@ -1804,6 +1806,7 @@ function bindControls() {
       if (!state.summary || !window.Chart) return;
       const nowCompact = window.innerWidth < 680;
       if (nowCompact !== state.multi.isCompact) renderMultiChart();
+      if (nowCompact !== state.seasonal.isCompact) renderHeatmap();
     }, 180);
   });
 

@@ -221,7 +221,7 @@ def build_report_html() -> Path:
       <tr><th>Ringkasan Katalog Bersih (2006-2025)</th><th class="num">Jumlah</th><th class="num">Pangsa</th><th>Catatan</th></tr>
       <tr><td>Game Berbayar (&gt; $0)</td><td class="num">96.311</td><td class="num">84,2%</td><td>Median $3,49 | Mean $5,42 (cap &le; $100)</td></tr>
       <tr><td>Game Gratis ($0)</td><td class="num">18.061</td><td class="num">15,8%</td><td>Mencakup F2P dan game indie gratis</td></tr>
-      <tr><td>Dukungan macOS / Linux</td><td class="num">21.273 / 15.669</td><td class="num">18,6% / 13,7%</td><td>Dihitung dari flag boolean OS</td></tr>
+      <tr><td>Dukungan macOS / Linux</td><td class="num">21.272 / 15.681</td><td class="num">18,6% / 13,7%</td><td>Dihitung dari flag boolean OS</td></tr>
     </table>
   </div>
   <div class="page-foot"><span>Steam Release Atlas | Laporan Proyek Akhir CAK4XBB3</span><span>Halaman 1 dari 5</span></div>
@@ -245,7 +245,7 @@ def build_report_html() -> Path:
       <img src="{fig_dir}/dashboard_area_chartjs.png" style="max-height:90mm;" alt="Screenshot Chart 2 Stacked Area Chart.js pada dashboard">
       <figcaption><strong>Gambar 3.</strong> Tangkapan layar Chart 2 (Stacked Area Chart.js) menampilkan komposisi segmen harga tahunan, legenda interaktif bawaan Chart.js, serta ringkasan angka 2025 di panel kanan.</figcaption>
     </figure>
-    <p><strong>Insight:</strong> Sejak 2014, segmen <strong>Ekonomis (&lt;$10)</strong> selalu mengisi porsi terbesar (71,7% pada 2025, 15.558 game). Game <strong>Gratis ($0)</strong> mencapai 14,4% pada 2025 (3.136 game) dan 15,8% dari total dua dekade. Sebaliknya, segmen <strong>Premium (&gt;$30)</strong> hanya 1,3% pada 2025 (273 game). Pada mode kumulatif, <strong>56,4% dari seluruh 114.372 game 2006 sampai 2025 baru terbit sejak 2022</strong>, memperlihatkan konsentrasi katalog yang sangat miring ke tahun-tahun terbaru.</p>
+    <p><strong>Insight:</strong> Sejak 2006, segmen <strong>Ekonomis (&lt;$10)</strong> selalu mengisi porsi terbesar (71,7% pada 2025, 15.558 game). Game <strong>Gratis ($0)</strong> mencapai 14,4% pada 2025 (3.136 game) dan 15,8% dari total dua dekade. Sebaliknya, segmen <strong>Premium (&gt;$30)</strong> hanya 1,3% pada 2025 (273 game). Pada mode kumulatif, <strong>56,4% dari seluruh 114.372 game 2006 sampai 2025 baru terbit sejak 2022</strong>, memperlihatkan konsentrasi katalog yang sangat miring ke tahun-tahun terbaru.</p>
   </div>
   <div class="page-foot"><span>Steam Release Atlas | Laporan Proyek Akhir CAK4XBB3</span><span>Halaman 2 dari 5</span></div>
 </section>
@@ -257,17 +257,17 @@ def build_report_html() -> Path:
 
     <h3>3.3 Chart 3 (Multi-Line Chart): Perbandingan Genre dengan Direct Labeling</h3>
     <figure>
-      <img src="{fig_dir}/dashboard_multi_chartjs.png" style="max-height:66mm;" alt="Screenshot Chart 3 Multi-line Chart.js pada dashboard">
+      <img src="{fig_dir}/dashboard_multi_chartjs.png" style="max-height:62mm;" alt="Screenshot Chart 3 Multi-line Chart.js pada dashboard">
       <figcaption><strong>Gambar 4.</strong> Tangkapan layar Chart 3 (Multi-Line Chart.js) dengan plugin direct labeling anti-tumpang tindih di sisi kanan, chip filter genre, dan pemilih metrik.</figcaption>
     </figure>
-    <p><strong>Insight:</strong> Tag <strong>Indie</strong> memimpin sejak 2014 dan muncul pada 80.552 game (70,4% katalog), mencapai <strong>15.378 rilis pada 2025</strong>. <strong>Casual (10.119)</strong> menempati peringkat kedua sejak 2018, sementara <strong>Adventure (8.370)</strong> menyalip tipis <strong>Action (8.024)</strong> pada 2025. <strong>Simulation (5.275)</strong> tumbuh stabil. Penempatan label langsung di ujung kanan menghindari kotak legenda terpisah pada layar desktop (dan otomatis beralih ke legenda Chart.js pada layar HP &lt; 680px).</p>
+    <p><strong>Insight:</strong> Tag <strong>Indie</strong> memimpin sejak 2013 dan muncul pada 80.552 game (70,4% katalog), mencapai <strong>15.378 rilis pada 2025</strong>. <strong>Casual (10.119)</strong> menempati peringkat kedua sejak 2018, sementara <strong>Adventure (8.370)</strong> sedikit di atas <strong>Action (8.024)</strong> pada 2025. <strong>Simulation (5.275)</strong> tumbuh stabil. Penempatan label langsung di ujung kanan menghindari kotak legenda terpisah pada layar desktop (dan otomatis beralih ke legenda Chart.js pada layar HP &lt; 680px).</p>
 
     <h3>3.4 Chart 4 (Bar Chart &amp; Overlay Musiman Chart.js + Heatmap SVG)</h3>
     <figure>
-      <img src="{fig_dir}/dashboard_seasonal_chartjs.png" style="max-height:66mm;" alt="Screenshot Chart 4 Bar Chart, Overlay Musiman Chart.js, dan Heatmap">
+      <img src="{fig_dir}/dashboard_seasonal_chartjs.png" style="max-height:62mm;" alt="Screenshot Chart 4 Bar Chart, Overlay Musiman Chart.js, dan Heatmap">
       <figcaption><strong>Gambar 5.</strong> Bagian 04 dashboard: Heatmap kepadatan rilis SVG (kiri), Overlay Musiman 2021-2025 Chart.js (kanan atas), dan Bar Chart rata-rata rilis per hari Chart.js (kanan bawah).</figcaption>
     </figure>
-    <p><strong>Insight:</strong> Data memperlihatkan musiman ganda. Secara <strong>tahunan</strong>, rilis selalu memuncak pada <strong>Oktober dan November</strong> menjelang musim diskon <em>Autumn</em> dan <em>Winter Sale</em>, lalu melandai pada Desember sampai Februari. Secara <strong>mingguan</strong>, Bar Chart menunjukkan rilis terkonsentrasi pada <strong>Jumat (24,31 game/hari)</strong> dan <strong>Kamis (24,19 game/hari)</strong>, sekitar <strong>4,9 kali lebih padat</strong> dibanding Sabtu (4,94) dan Minggu (5,00).</p>
+    <p><strong>Insight:</strong> Data memperlihatkan musiman ganda. Secara <strong>tahunan</strong>, sejak 2022 dua bulan terpadat konsisten <strong>Oktober dan November</strong>, menjelang musim diskon <em>Autumn</em> dan <em>Winter Sale</em>. Pada rata-rata 2021 sampai 2025, rilis sedikit turun pada Desember dan paling rendah pada Januari dan Februari. Secara <strong>mingguan</strong>, Bar Chart menunjukkan rilis terkonsentrasi pada <strong>Jumat (24,31 game/hari)</strong> dan <strong>Kamis (24,19 game/hari)</strong>, sekitar <strong>4,9 kali lebih padat</strong> dibanding Sabtu (4,94) dan Minggu (5,00).</p>
 
     <h3>3.5 Modul Tambahan: Laboratorium Analisis Tren (Moving Average &amp; Fitting)</h3>
     <figure>
@@ -335,7 +335,7 @@ def build_report_html() -> Path:
 
     <p><strong>Langkah-langkah Deployment:</strong></p>
     <ol>
-      <li>Menyiapkan file statis di root repository (<code>index.html</code>, <code>styles.css</code>, <code>app.js</code>, folder <code>data/*.json</code>, <code>vercel.json</code>) dan mengecualikan file mentah/besar melalui <code>.gitignore</code> serta <code>.vercelignore</code> agar payload ringan.</li>
+      <li>Menyiapkan file statis di root repository (<code>index.html</code>, <code>style.css</code>, <code>app.js</code>, folder <code>data/*.json</code>, <code>vercel.json</code>) dan mengecualikan file mentah/besar melalui <code>.gitignore</code> serta <code>.vercelignore</code> agar payload ringan.</li>
       <li>Melakukan <code>git commit</code> dan <code>git push</code> ke repository GitHub publik (<code>azmimharis14/tubes-visdat</code>), lalu memastikan status repository publik dapat dibuka dari jendela incognito.</li>
       <li>Membuka dashboard <strong>Vercel</strong> (<code>vercel.com/new</code>), mengimpor repository GitHub tersebut dengan <em>Framework Preset</em> <code>Other</code> dan <em>Output Directory</em> kosong (root), lalu menekan tombol <strong>Deploy</strong>.</li>
       <li>Membuka URL publik hasil deployment pada browser laptop dan ponsel untuk memverifikasi Chart.js CDN, tooltip, animasi, dan gambar sampul game berjalan tanpa error.</li>
@@ -352,15 +352,15 @@ def build_report_html() -> Path:
       <li><strong>Pertumbuhan tiga rezim:</strong> Rilis tahunan meningkat dari <strong>69 game (2006)</strong> menjadi <strong>21.713 game (2025)</strong> seiring pergeseran dari kurasi manual ke Greenlight (2012) dan Steam Direct (2017).</li>
       <li><strong>Dampak pembersihan data nyata:</strong> Menyaring <strong>8.135 entri Playtest</strong> ($0 dan 0 ulasan) mencegah bias 2025 dan menggeser puncak bulanan ke <strong>November 2025 (2.253 game)</strong>.</li>
       <li><strong>Struktur katalog modern:</strong> Sebanyak <strong>56,4% katalog</strong> rilis sejak 2022; game gratis 15,8% dan median berbayar hanya <strong>$3,49 USD</strong>.</li>
-      <li><strong>Dominasi genre &amp; musiman ganda:</strong> Indie mengisi 70,4% katalog; Casual (10.119) ke-2, Adventure (8.370) menyalip Action (8.024). Puncak tahunan terjadi Okt-Nov dan harian Kamis-Jumat (~24/hari vs ~5/hari akhir pekan).</li>
-      <li><strong>Pemodelan tren &amp; implementasi web:</strong> Polinomial Ordo 3 (R&sup2; = 0,9694; RMSE = 93,64) melampaui Linear (0,8280) dan Eksponensial (0,4753). Seluruh 4 tipe chart wajib berhasil diimplementasikan dengan <strong>Chart.js 4.4.1</strong>, interaktif, beranimasi, dan bebas error di Chrome CDP.</li>
+      <li><strong>Dominasi genre &amp; musiman ganda:</strong> Indie mengisi 70,4% katalog; Casual (10.119) ke-2, Adventure (8.370) sedikit di atas Action (8.024). Sejak 2022 puncak tahunan terjadi Okt-Nov, dan puncak harian Kamis-Jumat (~24/hari vs ~5/hari akhir pekan).</li>
+      <li><strong>Pemodelan tren &amp; implementasi web:</strong> Polinomial Ordo 3 (R&sup2; = 0,9694; RMSE = 93,64) melampaui Linear (0,8280) dan Eksponensial (0,4753). Keempat chart utama berhasil diimplementasikan dengan <strong>Chart.js 4.4.1</strong>, interaktif, beranimasi, dan bebas error di Chrome CDP.</li>
     </ol>
 
     <h3>Kendala yang Dihadapi &amp; Pengembangan Selanjutnya</h3>
     <p>Kendala utama meliputi sifat kolom harga sebagai snapshot toko (bukan harga rilis awal), adanya 309 outlier harga di atas $100, serta data tahun 2026 yang belum lengkap. Di tahap revisi, tantangan teknis muncul saat memigrasikan direct labeling ke Chart.js 4 karena Proxy scriptable option membungkus fungsi formatter di dalam konfigurasi plugin; masalah tersebut terselesaikan dengan memindahkan logika format ke dalam badan plugin. Jika waktu lebih panjang tersedia, dashboard dapat dikembangkan dengan dekomposisi formal <strong>STL/SARIMA</strong> serta integrasi data pemain aktif historis untuk menganalisis sisi permintaan pasar.</p>
 
     <div class="note-box">
-      <strong>Deklarasi Singkat Penggunaan AI:</strong> Kelompok menggunakan <strong>Google Gemini / Antigravity</strong> (preprocessing, visualisasi Chart.js/Matplotlib, QA CDP, dokumen) dan <strong>Claude</strong> (review rubrik <code>Final_Project.pdf</code> dan daftar revisi). Seluruh interpretasi dan kesimpulan adalah hasil pemahaman tim sendiri. Rincian lengkap dan petunjuk lampiran screenshot asli tersedia di <code>docs/DEKLARASI_AI.md</code>, <code>report/Deklarasi_Penggunaan_AI.pdf</code>, dan notebook.
+      <strong>Deklarasi Singkat Penggunaan AI:</strong> Kelompok menggunakan <strong>Google Gemini / Antigravity</strong> (preprocessing, visualisasi Chart.js/Matplotlib, QA CDP, dokumen) dan <strong>Claude</strong> (review rubrik <code>Final_Project.pdf</code>, audit klaim terhadap data, dan revisi dokumen). Seluruh interpretasi dan kesimpulan adalah hasil pemahaman tim sendiri. Rincian lengkap dan petunjuk lampiran screenshot asli tersedia di <code>docs/DEKLARASI_AI.md</code>, <code>report/Deklarasi_Penggunaan_AI.pdf</code>, dan notebook.
     </div>
   </div>
   <div class="page-foot"><span>Steam Release Atlas | Laporan Proyek Akhir CAK4XBB3</span><span>Halaman 5 dari 5</span></div>
@@ -454,6 +454,13 @@ def build_ai_decl_html() -> Path:
         <td>Review Kesesuaian Rubrik &amp; Revisi</td>
         <td>Membantu mengaudit kesesuaian proyek terhadap <code>Final_Project.pdf</code> dan menyusun daftar perbaikan <code>REVISI_UAS_Visdat.md</code>.</td>
         <td>Rendah</td>
+      </tr>
+      <tr>
+        <td class="num">6</td>
+        <td>Claude (Claude Code)</td>
+        <td>Audit Akhir &amp; Revisi Dokumen</td>
+        <td>Membantu mencocokkan klaim laporan, slide, notebook, dan naskah dengan data, lalu merevisi kalimat yang keliru, tampilan dashboard di HP, dan tata letak slide.</td>
+        <td>Sedang</td>
       </tr>
     </tbody>
   </table>

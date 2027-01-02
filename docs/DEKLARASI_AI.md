@@ -15,6 +15,7 @@
 | 3 | Google Gemini / Antigravity | Migrasi Dashboard Chart.js, Verifikasi & Dokumen Akhir | Membantu memigrasikan chart utama web ke Chart.js 4.4.1 (line, stacked area, multi-line, bar, seasonal overlay), menjalankan pengujian Chrome CDP, menyusun laporan 5 halaman, slide 8 halaman, dan naskah presentasi live 10 menit sesuai `Final_Project.pdf`. | Sedang |
 | 4 | Google Gemini ([share link](https://share.gemini.google/MmBu1yACt0wS)) | Validasi Statistik & Pemahaman Kode Presentasi | Memvalidasi alasan statistik pembersihan Playtest/outlier, menjelaskan `options.interaction` / `legend` / bug Proxy `TypeError` Chart.js 4, serta menjelaskan trade-off NaN Moving Average dan risiko ekstrapolasi Polinomial Ordo 3. | Rendah |
 | 5 | Claude | Review Kesesuaian Rubrik & Revisi | Membantu mengaudit kesesuaian proyek terhadap `Final_Project.pdf` dan menyusun daftar perbaikan `REVISI_UAS_Visdat.md` (penggunaan Chart.js, deployment Vercel, batas 8 slide, struktur laporan, README, dan deklarasi AI). | Rendah |
+| 6 | Claude (Claude Code) | Audit Akhir & Revisi Dokumen | Membantu mencocokkan klaim laporan, slide, notebook, dan naskah dengan data, lalu merevisi kalimat yang keliru, tampilan dashboard di HP, dan tata letak slide | Sedang |
 
 *Catatan kejujuran:* Seluruh anggota kelompok memeriksa ulang kode, angka, dan insight sehingga mampu menjelaskan isi dashboard, pembersihan data, serta temuan utama secara mandiri saat sesi tanya jawab bersama dosen.
 
@@ -32,7 +33,7 @@
 
 #### Sesi 3: Eksekusi Revisi Chart.js, Dokumen & QA (Google Gemini / Antigravity)
 - **Tujuan Prompt:** Menindaklanjuti seluruh daftar `REVISI_UAS_Visdat.md` (migrasi ke Chart.js 4.4.1 via CDN, perapian slide maksimal 8, laporan 5 halaman sesuai template dengan screenshot dashboard asli, pembaruan README, deklarasi AI, naskah presentasi live, dan verifikasi Chrome CDP).
-- **Ringkasan Respons AI:** Memigrasikan 4 tipe chart wajib (+ seasonal overlay) ke Chart.js 4.4.1, memperbaiki bug Proxy pada plugin direct label, memverifikasi 0 error konsol/exception via Chrome CDP, mengambil ulang screenshot dashboard, serta membangun ulang seluruh deliverable.
+- **Ringkasan Respons AI:** Memigrasikan 4 chart utama (+ seasonal overlay) ke Chart.js 4.4.1, memperbaiki bug Proxy pada plugin direct label, memverifikasi 0 error konsol/exception via Chrome CDP, mengambil ulang screenshot dashboard, serta membangun ulang seluruh deliverable.
 
 ---
 
@@ -40,6 +41,12 @@
 - **Tautan Berbagi Asli:** https://share.gemini.google/MmBu1yACt0wS
 - **Tujuan Prompt:** Meminta penjelasan terstruktur mengenai validitas pembersihan 8.135 Playtest & pembatasan 309 outlier harga, cara kerja `options.interaction` / `plugins.legend` / Proxy `TypeError` di Chart.js 4.4.1, serta alasan trade-off `w - 1` NaN pada Moving Average dan risiko ekstrapolasi Polinomial Ordo 3.
 - **Ringkasan Respons AI:** Gemini memberikan tabel evaluasi bias statistik, analisis dampak dilusi harga sekitar 6,64% jika Playtest tidak dihapus, penjelasan teknis Proxy scriptable option Chart.js, serta poin penjelasan siap presentasi.
+
+---
+
+#### Sesi 5: Audit Akhir & Revisi Dokumen (Claude Code)
+- **Tujuan Prompt:** Membaca petunjuk tubes, memeriksa dashboard live, laporan, slide, notebook, naskah, dan deklarasi AI, lalu memperbaiki ketidaksesuaiannya.
+- **Ringkasan Respons AI:** Menghitung ulang angka dari `data/*.csv`, menemukan klaim yang tidak cocok (pola Oktober-November, Desember, genre, segmen harga, jumlah macOS/Linux), lalu merevisi kalimat tersebut, tampilan dashboard di HP, dan tata letak slide.
 
 ---
 

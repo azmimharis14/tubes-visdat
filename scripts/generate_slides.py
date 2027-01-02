@@ -193,7 +193,7 @@ def build_pptx() -> None:
     add_text(s3, 0.76, 6.04, 5.6, 0.66, "Dari 69 game (2006) melonjak ke 21.713 (2025). Pembersihan Playtest menggeser rekor bulanan ke November 2025 (2.253 game); 2019 sempat turun -2,9% sebelum gelombang pandemi 2020.", size=10.1, color=INK, line_spacing=1.28)
     add_rect(s3, 6.76, 5.64, 6.02, 1.14, INSET, RULE)
     add_text(s3, 6.97, 5.76, 5.6, 0.24, "Chart 2: Stacked Area (Chart.js) | Harga & Volume", size=11, color=OLIVE, bold=True)
-    add_text(s3, 6.97, 6.04, 5.6, 0.66, "Gratis ($0) menyumbang 15,8% katalog bersih (18.061 game) dan Ekonomis (<$10) terbesar pasca-2013. Median berbayar hanya $3,49; 56,4% katalog 2006-2025 terbit sejak 2022.", size=10.1, color=INK, line_spacing=1.28)
+    add_text(s3, 6.97, 6.04, 5.6, 0.66, "Gratis ($0) menyumbang 15,8% katalog bersih (18.061 game) dan Ekonomis (<$10) terbesar sejak 2006. Median berbayar hanya $3,49; 56,4% katalog 2006-2025 terbit sejak 2022.", size=10.1, color=INK, line_spacing=1.28)
 
     # SLIDE 4: Chart.js 3 & 4 (Multi-Series Genre + Seasonal/Bar Chart)
     s4 = prs.slides.add_slide(blank)
@@ -202,10 +202,10 @@ def build_pptx() -> None:
     add_image_fit(s4, FIG_DIR / "dashboard_seasonal_chartjs.png", 6.76, 1.40, 6.02, 4.08)
     add_rect(s4, 0.55, 5.64, 6.02, 1.14, INSET, RULE)
     add_text(s4, 0.76, 5.76, 5.6, 0.24, "Chart 3: Multi-Line Genre (Direct Labeling)", size=11, color=STEAM_BLUE, bold=True)
-    add_text(s4, 0.76, 6.04, 5.6, 0.66, "Label langsung di ujung kanan menghilangkan kebingungan legenda. Indie memimpin (70,4% katalog; 15.378 pada 2025), diikuti Casual (10.119), lalu Adventure (8.370) menyalip Action (8.024).", size=10.1, color=INK, line_spacing=1.28)
+    add_text(s4, 0.76, 6.04, 5.6, 0.66, "Label langsung di ujung kanan menghilangkan kebingungan legenda. Indie memimpin (70,4% katalog; 15.378 pada 2025), diikuti Casual (10.119), lalu Adventure (8.370) sedikit di atas Action (8.024).", size=10.1, color=INK, line_spacing=1.28)
     add_rect(s4, 6.76, 5.64, 6.02, 1.14, INSET, RULE)
     add_text(s4, 6.97, 5.76, 5.6, 0.24, "Chart 4: Bar Chart Harian + Overlay & Heatmap", size=11, color=PEAK, bold=True)
-    add_text(s4, 6.97, 6.04, 5.6, 0.66, "Musiman ganda: puncak tahunan Okt-Nov menjelang Autumn/Winter Sale, dan puncak mingguan Jumat (24,3/hari) & Kamis (24,2/hari), hampir 5x lipat dibanding akhir pekan (~5/hari).", size=10.1, color=INK, line_spacing=1.28)
+    add_text(s4, 6.97, 6.04, 5.6, 0.66, "Musiman ganda: sejak 2022 puncak tahunan Okt-Nov menjelang Autumn/Winter Sale, dan puncak mingguan Jumat (24,3/hari) & Kamis (24,2/hari), hampir 5x lipat dibanding akhir pekan (~5/hari).", size=10.1, color=INK, line_spacing=1.28)
 
     # SLIDE 5: Analisis Tren (Moving Average + Fitting)
     s5 = prs.slides.add_slide(blank)
@@ -226,7 +226,7 @@ def build_pptx() -> None:
         "Polinomial Ordo 3 (Terbaik): R² = 0,9694 | RMSE = 93,64",
         "Polinomial Ordo 2: R² = 0,9661 | RMSE = 98,56",
         "Linear (Ordo 1): R² = 0,8280 | RMSE = 222,10",
-        "Eksponensial: R² = 0,4753 (overestimate pasca-2020)",
+        "Eksponensial: R² = 0,4753 (overestimate mulai 2022)",
     ], size=10.2, space_after=6)
     add_text(s5, 0.55, 6.32, 12.23, 0.45, "Catatan: Polinomial ordo tinggi cocok untuk menggambarkan bentuk historis 2006 sampai 2025, namun tidak disarankan untuk ekstrapolasi jangka panjang tanpa batasan domain.", size=10.5, color=MUTED)
 
@@ -267,7 +267,7 @@ def build_pptx() -> None:
     add_text(s7, 8.16, 1.62, 4.4, 0.30, "Langkah Deployment ke Vercel", size=13.5, color=STEAM_BLUE, bold=True)
     add_bullets(s7, 8.16, 2.02, 4.4, 2.5, [
         "1. Push source code ke repository GitHub publik (data mentah dikecualikan via .gitignore).",
-        "2. Atur vercel.json & .vercelignore (hanya index.html, styles.css, app.js, data/*.json yang diunggah).",
+        "2. Atur vercel.json & .vercelignore (hanya index.html, style.css, app.js, data/*.json yang diunggah).",
         "3. Impor repo di vercel.com/new (Framework: Other, Output: root) lalu klik Deploy.",
         "4. Uji URL publik dari desktop, tablet, HP, dan jaringan lain.",
     ], size=10.5, space_after=10)
@@ -285,8 +285,8 @@ def build_pptx() -> None:
         "Rilis tahunan naik dari 69 (2006) ke 21.713 (2025) pasca-Greenlight dan Steam Direct.",
         "Pembersihan 8.135 Playtest mencegah distorsi 2025 dan menggeser puncak ke November 2025 (2.253).",
         "56,4% katalog 2006-2025 terbit sejak 2022; game gratis 15,8% & median berbayar $3,49.",
-        "Indie mendominasi (70,4%); Casual (10.119) ke-2 dan Adventure (8.370) menyalip Action (8.024).",
-        "Musiman ganda: puncak tahunan Okt-Nov dan harian Kamis-Jumat (~24/hari vs ~5/hari akhir pekan).",
+        "Indie mendominasi (70,4%); Casual (10.119) ke-2 dan Adventure (8.370) sedikit di atas Action (8.024).",
+        "Musiman ganda: puncak tahunan Okt-Nov (sejak 2022) dan harian Kamis-Jumat (~24/hari vs ~5/hari akhir pekan).",
         "Model Polinomial Ordo 3 (R² = 0,9694) unggul jauh dibanding Linear (0,8280) & Eksponensial (0,4753).",
     ], size=11.4, space_after=11)
 
@@ -299,7 +299,7 @@ def build_pptx() -> None:
 
     add_rect(s8, 7.85, 3.88, 4.93, 2.75, PLATE, STEAM_BLUE, 1.2)
     add_text(s8, 8.10, 4.08, 4.45, 0.30, "Deklarasi Penggunaan AI", size=13.5, color=STEAM_BLUE, bold=True)
-    add_text(s8, 8.10, 4.46, 4.45, 1.95, "Kelompok menggunakan:\n• Google Gemini / Antigravity (Sedang): scripting preprocessing, visualisasi Chart.js/Matplotlib, QA CDP, & penataan dokumen.\n• Claude (Rendah): review kesesuaian rubrik Final_Project.pdf.\n\nSeluruh interpretasi & kesimpulan adalah pemahaman tim. Bukti screenshot asli dilampirkan pada Screenshot_AI_103012300044.", size=10.0, color=INK, line_spacing=1.36)
+    add_text(s8, 8.10, 4.46, 4.45, 1.95, "Kelompok menggunakan:\n• Google Gemini / Antigravity (Sedang): scripting preprocessing, visualisasi Chart.js/Matplotlib, QA CDP, & penataan dokumen.\n• Claude (Rendah-Sedang): review rubrik, audit klaim terhadap data, & revisi dokumen.\n\nSeluruh interpretasi & kesimpulan adalah pemahaman tim. Bukti screenshot asli dilampirkan pada Screenshot_AI_103012300044.", size=10.0, color=INK, line_spacing=1.36)
 
     prs.save(OUT_PPTX)
     print(f"Saved PPTX: {OUT_PPTX} ({OUT_PPTX.stat().st_size:,} bytes, {len(prs.slides)} slides)")
@@ -392,7 +392,7 @@ def build_slides_pdf() -> None:
       </div>
       <div class="col">
         <div class="img-box"><img src="{fig_uri}/dashboard_area_chartjs.png" alt="Chart 2 Stacked Area"></div>
-        <div class="note"><strong style="color:#33691E;">Chart 2: Stacked Area (Chart.js)</strong><br>Gratis ($0) menyumbang 15,8% katalog bersih (18.061 game) dan Ekonomis (&lt;$10) terbesar pasca-2013. Median berbayar hanya $3,49; 56,4% katalog 2006-2025 terbit sejak 2022.</div>
+        <div class="note"><strong style="color:#33691E;">Chart 2: Stacked Area (Chart.js)</strong><br>Gratis ($0) menyumbang 15,8% katalog bersih (18.061 game) dan Ekonomis (&lt;$10) terbesar sejak 2006. Median berbayar hanya $3,49; 56,4% katalog 2006-2025 terbit sejak 2022.</div>
       </div>
     </div>
     <div class="foot"><span>Steam Release Atlas | CAK4XBB3 Visualisasi Data | Chart.js 4.4.1 &amp; Vercel</span><span class="mono">n = 114.372 game (2006-2025)</span></div>
@@ -404,11 +404,11 @@ def build_slides_pdf() -> None:
     <div class="body">
       <div class="col">
         <div class="img-box"><img src="{fig_uri}/dashboard_multi_chartjs.png" alt="Chart 3 Multi-line"></div>
-        <div class="note"><strong style="color:#146294;">Chart 3: Multi-Line Genre (Direct Labeling)</strong><br>Label langsung di ujung kanan menghilangkan kebingungan legenda. Indie memimpin (70,4% katalog; 15.378 pada 2025), diikuti Casual (10.119), lalu Adventure (8.370) menyalip Action (8.024).</div>
+        <div class="note"><strong style="color:#146294;">Chart 3: Multi-Line Genre (Direct Labeling)</strong><br>Label langsung di ujung kanan menghilangkan kebingungan legenda. Indie memimpin (70,4% katalog; 15.378 pada 2025), diikuti Casual (10.119), lalu Adventure (8.370) sedikit di atas Action (8.024).</div>
       </div>
       <div class="col">
         <div class="img-box"><img src="{fig_uri}/dashboard_seasonal_chartjs.png" alt="Chart 4 Seasonal & Bar"></div>
-        <div class="note"><strong style="color:#B03524;">Chart 4: Bar Chart Harian + Overlay &amp; Heatmap</strong><br>Musiman ganda: puncak tahunan Okt-Nov menjelang Autumn/Winter Sale, dan puncak mingguan Jumat (24,3/hari) serta Kamis (24,2/hari), hampir 5x lipat dibanding akhir pekan (~5/hari).</div>
+        <div class="note"><strong style="color:#B03524;">Chart 4: Bar Chart Harian + Overlay &amp; Heatmap</strong><br>Musiman ganda: sejak 2022 puncak tahunan Okt-Nov menjelang Autumn/Winter Sale, dan puncak mingguan Jumat (24,3/hari) serta Kamis (24,2/hari), hampir 5x lipat dibanding akhir pekan (~5/hari).</div>
       </div>
     </div>
     <div class="foot"><span>Steam Release Atlas | CAK4XBB3 Visualisasi Data | Chart.js 4.4.1 &amp; Vercel</span><span class="mono">n = 114.372 game (2006-2025)</span></div>
@@ -437,7 +437,7 @@ def build_slides_pdf() -> None:
             <li><strong>Polinomial Ordo 3 (Terbaik):</strong> R&sup2; = 0,9694 | RMSE = 93,64</li>
             <li>Polinomial Ordo 2: R&sup2; = 0,9661 | RMSE = 98,56</li>
             <li>Linear (Ordo 1): R&sup2; = 0,8280 | RMSE = 222,10</li>
-            <li>Eksponensial: R&sup2; = 0,4753 (overestimate pasca-2020)</li>
+            <li>Eksponensial: R&sup2; = 0,4753 (overestimate mulai 2022)</li>
           </ul>
         </div>
       </div>
@@ -494,8 +494,8 @@ def build_slides_pdf() -> None:
           <li>Rilis tahunan naik dari <strong>69 (2006)</strong> ke <strong>21.713 (2025)</strong> pasca-Greenlight dan Steam Direct.</li>
           <li>Pembersihan <strong>8.135 Playtest</strong> menggeser puncak bulanan ke <strong>November 2025 (2.253 game)</strong>.</li>
           <li><strong>56,4%</strong> katalog 2006-2025 terbit sejak 2022; game gratis 15,8% &amp; median berbayar <strong>$3,49</strong>.</li>
-          <li><strong>Indie</strong> mendominasi (70,4%); Casual (10.119) ke-2 dan Adventure (8.370) menyalip Action (8.024).</li>
-          <li>Musiman ganda: puncak tahunan <strong>Okt-Nov</strong> dan harian <strong>Kamis-Jumat (~24/hari)</strong> vs akhir pekan (~5/hari).</li>
+          <li><strong>Indie</strong> mendominasi (70,4%); Casual (10.119) ke-2 dan Adventure (8.370) sedikit di atas Action (8.024).</li>
+          <li>Musiman ganda: puncak tahunan <strong>Okt-Nov</strong> (sejak 2022) dan harian <strong>Kamis-Jumat (~24/hari)</strong> vs akhir pekan (~5/hari).</li>
           <li><strong>Polinomial Ordo 3 (R&sup2; = 0,9694)</strong> unggul atas Linear (0,8280) &amp; Eksponensial (0,4753).</li>
         </ul>
       </div>

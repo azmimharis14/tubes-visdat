@@ -42,7 +42,7 @@ python -m http.server 8000
 ## Struktur Berkas Utama
 | Komponen | Lokasi File |
 |---|---|
-| Dashboard Web (Vercel) | `index.html`, `styles.css`, `app.js`, `data/*.json`, `vercel.json` |
+| Dashboard Web (Vercel) | `index.html`, `style.css`, `app.js`, `data/*.json`, `vercel.json` |
 | Jupyter Notebook (`Run All`) | `notebook/Tugas_Besar_UAS_Visdat_Steam.ipynb` |
 | Laporan Singkat (5 halaman PDF) | `report/Laporan_Tugas_Besar_UAS_Visdat.pdf` |
 | Slide Presentasi (8 slide) | `slides/Presentasi_Tugas_Besar_UAS_Visdat.pptx` dan `.pdf` |
